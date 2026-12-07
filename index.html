@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opération Noël – Boréal Transports · 1OTM</title>
+<style>
+:root{--nuit:#0f1d3a;--nuit2:#17295a;--creme:#fffaf2;--rouge:#c0392b;--vert:#1e6b4f;--or:#e8b64c;--encre:#1d2433;--gris:#6b7280}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;color:var(--encre);background:radial-gradient(ellipse at top,#22386e 0%,var(--nuit) 55%,#081022 100%) fixed;line-height:1.5}
+#neige{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#neige span{position:absolute;top:-20px;color:#fff;opacity:.8;animation:tombe linear infinite}
+@keyframes tombe{to{transform:translateY(110vh) translateX(30px)}}
+header{position:sticky;top:0;z-index:20;background:rgba(10,20,45,.92);backdrop-filter:blur(6px);border-bottom:2px solid var(--or)}
+.hbar{max-width:1050px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px}
+.logo{font-family:Georgia,serif;color:#fff;font-size:1.35rem;font-weight:bold;margin-right:auto}
+.logo small{display:block;font-size:.75rem;color:var(--or);font-weight:normal}
+nav a{color:#fff;text-decoration:none;font-size:.9rem;padding:5px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.25)}
+nav a:hover{background:var(--or);color:var(--nuit)}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+.btn{cursor:pointer;border:none;border-radius:24px;padding:9px 18px;font-weight:bold;font-size:.95rem;font-family:inherit}
+.btn-or{background:var(--or);color:var(--nuit)}
+.btn-rouge{background:var(--rouge);color:#fff}
+.btn-vert{background:var(--vert);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+main{position:relative;z-index:1;max-width:1050px;margin:auto;padding:20px 16px 80px}
+section{background:var(--creme);border-radius:18px;padding:26px;margin:26px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1,h2,h3{font-family:Georgia,serif}
+h1{font-size:2.3rem;margin:.2em 0;color:var(--rouge)}
+h2{color:var(--nuit);border-bottom:3px dashed var(--or);padding-bottom:6px}
+.sous{color:var(--gris);margin-top:0}
+.consigne{font-family:Arial,Helvetica,sans-serif;font-size:14pt;font-weight:bold;color:var(--nuit);margin:.3em 0 .6em}
+.lettre{background:#fff;border-left:6px solid var(--rouge);border-radius:10px;padding:16px 18px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);position:relative}
+.lettre .sign{text-align:right;font-style:italic;color:var(--gris)}
+.lettre::before{content:"✉️";position:absolute;right:14px;top:-14px;font-size:1.6rem}
+.regles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.regle{background:#fff;border:2px solid var(--or);border-radius:12px;padding:12px;text-align:center}
+.regle b{display:block;font-size:2rem}
+.blocs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.blocs div{background:#fff;border-radius:10px;padding:10px 12px;border-top:5px solid var(--vert);font-size:.92rem}
+.blocs h4{margin:.2em 0 .4em;color:var(--vert)}
+.blocs ul{margin:0;padding-left:18px}
+.ident{display:grid;grid-template-columns:1fr 260px;gap:20px;align-items:center}
+.ident form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+label.f{display:flex;flex-direction:column;font-weight:bold;font-size:.9rem}
+input[type=text],select,textarea{font-family:Arial,sans-serif;font-size:1rem;padding:8px;border:2px solid #cfd6e4;border-radius:8px;background:#fff}
+input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var(--or)}
+textarea{width:100%;min-height:90px;resize:vertical}
+.codebox{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.codebox span{width:34px;height:42px;border-radius:8px;background:var(--nuit);color:var(--or);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:bold}
+.compteur{font-weight:bold;color:var(--rouge)}
+.ecran{background:#0b1530;border:2px solid var(--or);border-radius:14px;padding:14px;color:#9fb3d9;font-family:'Courier New',monospace}.verrous{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.verrous span{font-size:1.7rem;text-align:center;background:#17295a;border-radius:8px;padding:6px 0}
+.verrous span.lit{background:#1e6b4f;box-shadow:0 0 10px #3ddc97}
+
+
+.ecran p{text-align:center;font-weight:bold;margin:.3em;color:#fff}
+.niv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.niv div{background:#fff;border-radius:14px;padding:14px;text-align:center;border:2px solid #e5e7eb}
+.niv b{font-size:2.2rem;display:block}
+/* grimoire */
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.carte{perspective:800px;height:165px;cursor:pointer}
+.carte .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.carte.flip .in{transform:rotateY(180deg)}
+.carte .fa,.carte .dos{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.carte .fa{background:linear-gradient(135deg,var(--vert),#14513b);color:#fff;font-family:Georgia,serif;font-size:1.1rem;font-weight:bold}
+.carte .fa i{font-size:1.8rem;font-style:normal}
+.carte .dos{background:#fff;border:2px solid var(--vert);transform:rotateY(180deg);font-size:.85rem;justify-content:space-between}
+.carte .dos label{font-size:.78rem;color:var(--vert);font-weight:bold}
+.timesup{background:var(--nuit);color:#fff;border-radius:16px;padding:20px;margin-top:20px;text-align:center}
+.timesup .mot{font-size:2rem;font-family:Georgia,serif;color:var(--or);margin:12px 0;min-height:1.4em}
+.timesup .chrono{font-size:2.4rem;font-weight:bold}
+.timesup .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* missions */
+.pole{background:linear-gradient(135deg,var(--rouge),#8e2418);color:#fff;border-radius:14px;padding:14px 20px;margin-bottom:8px}
+.pole h2{color:#fff;border-color:rgba(255,255,255,.5);margin:0}
+.pole p{margin:.4em 0 0}
+.mission{border:3px solid var(--nuit2);border-radius:16px;padding:20px;margin:22px 0;background:#fffdf8}
+.mhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mhead .ico{font-size:2.6rem}
+.mhead h3{margin:0;font-size:1.5rem;color:var(--nuit)}
+.badge{background:var(--or);color:var(--nuit);font-weight:bold;border-radius:20px;padding:3px 12px;font-size:.85rem}
+.levelpick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;background:#eef2fb;padding:10px;border-radius:10px}
+.levelpick label{background:#fff;border-radius:20px;padding:4px 12px;cursor:pointer;border:2px solid #cfd6e4}
+.aide{display:none;background:#fff7d6;border:2px dashed var(--or);border-radius:10px;padding:10px 14px;margin:8px 0}
+.mission[data-lvl="2"] .aide[data-lvl="2"]{display:block}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:14px 0}
+.doc{background:#fff;border-radius:10px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.1);font-size:.93rem;border-top:6px solid var(--nuit2);overflow-x:auto}
+.doc .dt{display:inline-block;background:var(--nuit2);color:#fff;border-radius:6px;padding:2px 10px;font-weight:bold;font-size:.82rem;margin-bottom:6px}
+.doc.postit{background:#fff59d;border-top-color:#f9a825;transform:rotate(-1deg)}
+.doc.mail{border-top-color:var(--rouge)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid #cbd2df;padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#e8edf7}
+.act{background:#fff;border:2px solid #d9e1ef;border-left:8px solid var(--vert);border-radius:12px;padding:14px 16px;margin:14px 0}
+.act h4{margin:0 0 4px;color:var(--vert)}
+.qcm label,.multi label{display:block;padding:6px 10px;margin:4px 0;border-radius:8px;background:#f5f7fb;cursor:pointer}
+.qcm label:hover,.multi label:hover{background:#e8f3ee}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;padding:6px 0;border-bottom:1px dotted #cbd2df}
+.ligne span{flex:1;min-width:220px}
+.valider{margin-top:6px}
+.resultat{margin-top:12px;font-weight:bold}
+.resultat .cle{display:inline-block;background:var(--nuit);color:var(--or);padding:8px 16px;border-radius:12px;font-size:1.2rem}
+.bilan{background:#e8f3ee;border-radius:12px;padding:14px 16px;margin-top:16px}
+.bilan h4{margin:0 0 6px;color:var(--vert)}
+.alarme{text-align:center;background:linear-gradient(180deg,#1b2b55,#0b1530);color:#fff}
+.alarme h2{color:var(--or);border-color:var(--or)}
+.slots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.slots input{width:48px;height:58px;text-align:center;font-size:1.8rem;font-weight:bold;border-radius:10px;border:3px solid var(--or);background:#0f1d3a;color:#fff}
+.statut{font-size:1.6rem;font-weight:bold;margin:14px 0}
+.plan svg{width:100%;max-width:460px;display:block;margin:auto}
+.methode{background:#eef6ff;border:2px solid #2b6cb0;border-radius:12px;padding:12px 18px;margin:14px 0;font-size:.95rem}
+.methode h4{color:#2b6cb0;margin:.4em 0;font-size:1.1rem}
+.methode table{margin:6px 0}
+.methode ul,.methode ol{margin:.3em 0 .6em}
+.print-txt{display:none}
+.equipe-box{background:#eef2fb;border:3px dashed var(--nuit2);border-radius:14px;padding:16px 20px;margin:22px 0}
+.equipe-box h3{margin:0 0 6px;color:var(--nuit2)}
+.etapes{font-family:Arial,Helvetica,sans-serif;font-size:13pt;padding-left:22px}
+.etapes li{margin:6px 0}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.roles div{background:#fff;border-radius:10px;padding:10px;border-left:6px solid var(--or)}
+.roles b{display:block;font-size:1.05rem}
+.tab-eq input{width:100%;border:1px solid #cbd2df;padding:5px;font-size:1rem;text-align:center}
+.relecture{background:#fff7d6;border-left:6px solid var(--or);border-radius:8px;padding:10px 12px;margin-top:10px}
+.relecture input{width:100%;margin-top:6px}
+.note{font-size:.85rem;color:var(--gris)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--nuit);color:#fff;padding:12px 20px;border-radius:12px;border:2px solid var(--or);z-index:50;display:none;max-width:90vw}
+@media (max-width:700px){.ident{grid-template-columns:1fr}h1{font-size:1.7rem}section{padding:16px}}
+@media print{
+ body{background:#fff}
+ #neige,header,.btn,.levelpick,.timesup,.cartes,#niveaux,.toast,.noprint{display:none!important}
+ section,.mission{box-shadow:none;page-break-inside:auto;border-color:#999}
+ .act,.doc{page-break-inside:avoid}
+ textarea{display:none}
+ .print-txt{display:block;white-space:pre-wrap;border:1px solid #999;border-radius:6px;padding:6px;min-height:2.5em;font-family:Arial,sans-serif}
+ .mission[data-lvl="2"] .aide[data-lvl="2"]{display:none}
+}
+</style>
+</head>
+<body>
+<div id="neige"></div>
+
+<header>
+ <div class="hbar">
+  <div class="logo">❄️ Opération Noël · Boréal Transports <small>Mme Goldschmidt Laurence · 1OTM</small></div>
+  <nav>
+   <a href="#agence">L'agence</a>
+   <a href="#equipes">Équipes</a>
+   <a href="#niveaux">Niveaux</a>
+   <a href="#grimoire">Grimoire</a>
+   <a href="#c11">C1.1</a>
+   <a href="#c12">C1.2</a>
+   <a href="#c13">C1.3</a>
+   <a href="#c14">C1.4</a>
+   <a href="#synthese">Synthèse</a>
+   <a href="#alarme">Portail</a>
+  </nav>
+  <button class="btn btn-or" id="pdf">📄 Mon travail (PDF)</button>
+ </div>
+</header>
+
+<main>
+
+<!-- ============ L'AGENCE ============ -->
+<section id="agence">
+ <p class="sous">Première Bac Pro Organisation de Transport de Marchandises · Bloc 1 · Opération Noël · 2026-2027</p>
+ <h1>🚛 Boréal Transports – Agence d'Achères</h1>
+ <p><b>Boréal Transports</b> est une entreprise de transport routier de marchandises. Son agence d'<b>Achères</b> (Yvelines), à quelques minutes de Poissy, possède un parc de véhicules (VUL, porteurs, semi-remorques), une équipe de conducteurs et un service d'<b>exploitation</b> qui prépare chaque transport. En décembre, c'est le <b>pic de Noël</b> : décorations, jouets, chocolats… tous les clients veulent être livrés avant les fêtes.</p>
+ <p class="note">⚠️ Mise en situation fictive à but pédagogique : les entreprises, les personnes, les chiffres et les événements sont inventés.</p>
+ <p>Tu es <b>assistant(e) d'exploitation transport</b> chez Boréal Transports. Ton rôle : <b>préparer les opérations de transport</b> de la semaine du <b>lundi 14 décembre</b>.</p>
+
+ <div class="lettre">
+  <p><b>Message de M. Haddad, responsable d'exploitation</b></p>
+  <p>Bonjour,</p>
+  <p>Cette nuit, le hacker <b>GHOST_404</b> a piraté notre logiciel de gestion des transports (TMS). Il a modifié les fiches de demande des clients, effacé un Incoterm, affecté les mauvais camions et les mauvais conducteurs, détourné un itinéraire, trafiqué une feuille de route, saboté un plan de chargement et falsifié une cotation.</p>
+  <p>Pire : il a <b>verrouillé le portail de l'agence</b>. Aucun camion ne peut sortir tant qu'on n'a pas le code.</p>
+  <p>Chaque mission réussie te donne <b>un chiffre du code</b>. Attention : un chiffre faux veut dire qu'un piège de GHOST_404 t'a échappé.</p>
+  <p>Je ne vais pas te guider pas à pas, et je ne te dirai pas combien de pièges il a laissés. Un camion mal préparé, c'est une livraison ratée, une amende ou un accident. Je compte sur toi.</p>
+  <p class="sign">M. Haddad</p>
+ </div>
+
+ <div class="regles">
+  <div class="regle"><b>📚</b>Lis <u>toutes</u> les ressources avant de répondre.</div>
+  <div class="regle"><b>🔍</b>Vérifie deux fois : le hacker a bien caché ses pièges.</div>
+  <div class="regle"><b>🧮</b>Pose tes calculs au brouillon. Un calcul se vérifie.</div>
+  <div class="regle"><b>👥</b>Tu travailles seul(e). L'équipe te conseille, mais c'est toi qui décides.</div>
+  <div class="regle"><b>📤</b>Dépose ton PDF dans le dossier Digipad, à ton nom.</div>
+ </div>
+
+ <h3>🎯 Bloc 1 – Préparer les opérations de transport</h3>
+ <div class="blocs">
+  <div><h4>C1.1 – Prendre en compte la demande du client / donneur d'ordre</h4><ul><li>Collecter les informations, en français ou en langue étrangère</li><li>Identifier les caractéristiques de la marchandise, de son emballage et de son conditionnement</li><li>Détecter les contraintes et les impératifs, y compris l'Incoterm</li></ul><p class="note">Missions 1 et 2</p></div>
+  <div><h4>C1.2 – Choisir les modalités de l'opération de transport</h4><ul><li>Sélectionner le mode et/ou la technique de transport</li><li>Choisir les moyens humains et matériels</li><li>Prendre en compte les prestations associées</li></ul><p class="note">Missions 3 et 4</p></div>
+  <div><h4>C1.3 – Optimiser l'offre de transport</h4><ul><li>Déterminer ou sélectionner un itinéraire</li><li>Déterminer les temps de conduite, de repos et de travail</li><li>Élaborer un plan de chargement</li></ul><p class="note">Missions 5, 6 et 7</p></div>
+  <div><h4>C1.4 – Élaborer la cotation de l'offre de transport</h4><ul><li>Calculer le coût de revient</li><li>Fixer le prix de vente</li><li>Présenter l'offre au client</li></ul><p class="note">Mission 8</p></div>
+ </div>
+
+ <h3>🪪 Ma fiche</h3>
+ <div class="ident">
+  <div>
+   <form onsubmit="return false">
+    <label class="f">Nom<input type="text" id="nom"></label>
+    <label class="f">Prénom<input type="text" id="prenom"></label>
+    <label class="f">Classe<input type="text" value="1OTM"></label>
+    <label class="f">Nom de l'équipe<input type="text"></label>
+    <label class="f">Coéquipier 1<input type="text"></label>
+    <label class="f">Coéquipier 2<input type="text"></label>
+    <label class="f">Coéquipier 3 (équipe de 4)<input type="text"></label>
+   </form>
+   <p><b>Code du portail :</b></p>
+   <div class="codebox" id="codebox"></div>
+   <p>Missions réussies : <span class="compteur" id="compteur">0/8</span></p>
+   <p class="note">💾 Ton travail s'enregistre tout seul sur cet ordinateur. À la fin, clique sur « Mon travail (PDF) » puis choisis « Enregistrer en PDF ».</p>
+  </div>
+  <div class="ecran"><p>🖥️ TMS BORÉAL</p><div class="verrous"><span class="boule" data-b="1">🔒</span><span class="boule" data-b="2">🔒</span><span class="boule" data-b="3">🔒</span><span class="boule" data-b="4">🔒</span><span class="boule" data-b="5">🔒</span><span class="boule" data-b="6">🔒</span><span class="boule" data-b="7">🔒</span><span class="boule" data-b="8">🔒</span></div><p id="sapinTxt">Système bloqué · 0/8</p></div>
+ </div>
+
+ <h3>📂 Les dossiers de la semaine</h3>
+ <table>
+  <tr><th>Dossier</th><th>Client (donneur d'ordre)</th><th>Marchandise</th><th>Trajet</th></tr>
+  <tr><td><b>A</b></td><td>Féerie Déco, grossiste en décoration (Achères)</td><td>31 palettes de boules en verre et guirlandes</td><td>Achères → Corbas (69)</td></tr>
+  <tr><td><b>B</b></td><td>Chocolaterie Vernet (Poissy)</td><td>6 palettes de chocolats</td><td>Poissy → magasins de Rouen (76)</td></tr>
+  <tr><td><b>C</b></td><td>Neige Magique (Mantes-la-Jolie)</td><td>4 palettes de bombes de neige artificielle</td><td>Mantes-la-Jolie → Lesquin (59)</td></tr>
+  <tr><td><b>D</b></td><td>Atelier Lumière (Saint-Germain-en-Laye)</td><td>3 colis de lampes</td><td>Saint-Germain → Lyon (69)</td></tr>
+  <tr><td><b>E</b></td><td>Féerie Déco (achat en Allemagne)</td><td>12 palettes de pains d'épices</td><td>Nuremberg (DE) → Achères</td></tr>
+  <tr><td><b>F</b></td><td>Sapins &amp; Co (Achères)</td><td>4 palettes de sapins artificiels</td><td>Achères → Mâcon (71)</td></tr>
+ </table>
+</section>
+
+<!-- ============ ÉQUIPES ============ -->
+<section id="equipes">
+ <h2>👥 Les équipes</h2>
+ <div class="lettre" style="border-left-color:var(--nuit2)"><p><b>Important :</b> ton travail est <b>individuel</b> et il est évalué <b>individuellement</b>. Ton équipe est là pour te <b>conseiller</b>, pas pour travailler à ta place. C'est toujours toi qui décides de ta réponse.</p>
+ <p>🔒 Ta page enregistre le chiffre que tu trouves <b>seul(e), au premier essai</b>, et le nombre d'essais. Le professeur le voit dans ton PDF.</p></div>
+
+ <h3>1. Former l'équipe</h3>
+ <ol class="etapes">
+  <li>Le professeur annonce les équipes : <b>équipes de 3</b> (une équipe de 4 si besoin).</li>
+  <li>Choisissez ensemble un <b>nom d'équipe</b>.</li>
+  <li>Écris le nom de l'équipe et de tes coéquipiers dans <b>Ma fiche</b>.</li>
+ </ol>
+
+ <h3>2. Quand l'équipe se réunit</h3>
+ <ol class="etapes">
+  <li><b>Au début :</b> le Time's Up du transport, dans le Grimoire.</li>
+  <li><b>Après chaque compétence (C1.1, C1.2, C1.3, C1.4) :</b> le Point d'équipe, <u>seulement quand tu as validé tes missions seul(e)</u>.</li>
+  <li><b>Pour les textes à rédiger :</b> la relecture. Un coéquipier (ou le professeur) te donne un conseil.</li>
+ </ol>
+ <p>Le portail final, tu l'ouvres <b>seul(e)</b>, sur ta page.</p>
+
+ <h3>3. Les règles de l'équipe</h3>
+ <ol class="etapes">
+  <li>Pendant les missions, chacun travaille seul. On ne regarde pas l'écran du voisin.</li>
+  <li>Au point d'équipe, on explique sa réponse avec <b>la preuve dans le document</b> ou <b>le calcul</b>. Pas de « fais comme moi ».</li>
+  <li>Tu n'es pas obligé(e) de suivre l'avis de l'équipe.</li>
+  <li>Un coéquipier ne travaille pas ou te dérange ? Continue seul(e) et préviens le professeur.</li>
+ </ol>
+</section>
+
+<!-- ============ NIVEAUX ============ -->
+<section id="niveaux">
+ <h2>🧭 Les niveaux</h2>
+ <p>Tout le monde vit la même histoire et cherche le même code. Le niveau change seulement <b>l'aide</b> que tu reçois. Tu peux changer de niveau au début de chaque mission.</p>
+ <div class="niv">
+  <div><b>🟠</b><h3>Indice</h3>Un seul indice. À la validation, tu sais seulement s'il reste une erreur.</div>
+  <div><b>🔴</b><h3>Solo</h3>Aucune aide. Tu reçois ton chiffre… et tu découvres au portail s'il était juste.</div>
+ </div>
+</section>
+
+<!-- ============ GRIMOIRE ============ -->
+<section id="grimoire">
+ <h2>📖 Le Grimoire de l'exploitant</h2>
+ <p>Clique sur une carte pour la retourner. Coche « je sais l'expliquer » seulement si tu peux expliquer le mot <b>sans le lire</b>.</p>
+ <div class="cartes" id="cartes"></div>
+
+ <div class="timesup">
+  <h3>⏱️ Time's Up du transport</h3>
+  <p>Fais deviner le mot à ton équipe <b>sans dire le mot</b> ni un mot de la même famille. 1 mot trouvé = 1 point.</p>
+  <ol class="etapes" style="text-align:left;max-width:640px;margin:auto">
+   <li>Les équipes jouent chacune leur tour.</li>
+   <li>Un joueur de l'équipe fait deviner. Ses coéquipiers cherchent. Les autres équipes écoutent.</li>
+   <li>Quand le chrono s'arrête, notez votre score au tableau. C'est au tour de l'équipe suivante.</li>
+   <li>Au tour suivant, un autre joueur fait deviner.</li>
+   <li>L'équipe avec le plus de points gagne.</li>
+  </ol>
+  <div class="chrono" id="chrono">1:30</div>
+  <div class="mot" id="mot">❄️</div>
+  <div class="btns">
+   <button class="btn btn-or" id="lancer">Lancer le chrono</button>
+   <button class="btn btn-vert" id="trouve">✓ Trouvé</button>
+   <button class="btn btn-rouge" id="passer">Passer</button>
+  </div>
+  <p>Score : <b id="score">0</b></p>
+ </div>
+</section>
+
+
+<!-- ============ C1.1 ============ -->
+<section id="c11">
+ <div class="pole"><h2>📥 C1.1 – Prendre en compte la demande du client</h2><p>Collecter les informations · Caractériser la marchandise · Détecter les contraintes et l'Incoterm</p></div>
+
+ <article class="mission" data-m="1" data-digit="5" data-lvl="3">
+  <div class="mhead"><span class="ico">📨</span><div><span class="badge">Mission 1</span><h3>La demande trafiquée</h3></div></div>
+  <div class="lettre"><p>Mme Garnier, de Féerie Déco, nous a envoyé sa demande de transport (dossier A). GHOST_404 a modifié la fiche saisie dans le TMS : plusieurs cases sont fausses. Compare-la avec le mail du client et la liste de colisage. Regarde aussi la demande de Neige Magique (dossier C) : cette marchandise n'est pas comme les autres.</p><p class="sign">M. Haddad</p></div>
+  <div class="levelpick">Mon niveau : <label><input type="radio" name="lvl1" value="2"> 🟠 Indice</label><label><input type="radio" name="lvl1" value="3" checked> 🔴 Solo</label></div>
+  <div class="aide" data-lvl="2">💡 Compare chaque case du Doc 3 avec le Doc 1 <u>et</u> le Doc 2. Attention : le poids qu'on transporte, ce n'est pas seulement le poids de la marchandise.</div>
+  <div class="methode"><h4>📘 Fiche méthode – Prendre en charge une demande de transport</h4>
+<p><b>Les acteurs :</b> le <b>donneur d'ordre</b> commande et paie le transport · l'<b>expéditeur</b> remet la marchandise · le <b>destinataire</b> la reçoit · le <b>transporteur</b> la déplace. Le donneur d'ordre peut être l'expéditeur ou le destinataire.</p>
+<p><b>Les informations à collecter (QQOQCP) :</b> Qui ? (donneur d'ordre, contacts) · Quoi ? (nature, nombre de colis ou de palettes, format, poids, volume, gerbable ou non, fragile, dangereuse, température) · Où ? (adresses d'enlèvement et de livraison, quai ou non) · Quand ? (date et heure d'enlèvement, date et créneau de livraison) · Comment ? (véhicule, prestations demandées) · Combien ? (prix, valeur de la marchandise).</p>
+<table><tr><th>Poids</th><th>Définition</th></tr>
+<tr><td><b>Poids net</b></td><td>Poids de la marchandise seule.</td></tr>
+<tr><td><b>Tare</b></td><td>Poids des emballages et des supports (palettes, cartons, film).</td></tr>
+<tr><td><b>Poids brut</b></td><td>Poids total transporté : <b>poids brut = poids net + tare</b>. C'est lui qu'on compare à la charge utile du véhicule.</td></tr></table>
+<p><b>Du produit à la palette :</b> le <b>conditionnement</b> est le premier contenant, au contact du produit (la boîte vendue au client) · l'<b>emballage</b> regroupe plusieurs conditionnements pour les protéger pendant le transport (le carton) · l'<b>unité de manutention</b> (charge palettisée) regroupe plusieurs emballages sur une palette, filmée, pour la déplacer d'un coup avec un chariot.</p>
+<p><b>Palettes :</b> palette Europe = 80 × 120 cm · palette ISO (industrielle) = 100 × 120 cm. <b>Gerbable</b> = on peut poser une autre palette dessus.</p>
+<p><b>Marchandises dangereuses :</b> elles portent un <b>numéro ONU</b> (ex. UN 1950) et des <b>étiquettes de danger</b> en losange. Leur transport par route suit l'<b>ADR</b>. La <b>fiche de données de sécurité (FDS)</b> donne les précautions.</p>
+<p><b>Règle d'or :</b> une information se vérifie <u>à la source</u> (mail du client, liste de colisage, FDS), jamais dans une fiche recopiée.</p></div>
+  <div class="docs">
+   <div class="doc mail"><span class="dt">Doc 1 – Mail de Mme Garnier, Féerie Déco (dossier A)</span>
+    <p>Objet : Demande de transport – livraison Lumi'Noël Corbas</p>
+    <p>Bonjour,</p>
+    <p>Nous avons besoin d'un transport pour <b>31 palettes Europe (80 × 120 cm)</b> de décorations de Noël : boules en verre et guirlandes lumineuses.</p>
+    <p><b>Enlèvement :</b> notre entrepôt, ZA des Communes, 78260 Achères, <b>lundi 14 décembre à partir de 8 h</b>.<br>
+    <b>Livraison :</b> entrepôt Lumi'Noël, 69960 Corbas, <b>mardi 15 décembre</b>, sur <b>rendez-vous entre 6 h et 10 h</b>. Le site dispose de quais de déchargement.</p>
+    <p>Attention : la marchandise est fragile, <b>les palettes ne sont pas gerbables</b>.</p>
+    <p>Merci de nous envoyer votre meilleure offre.</p>
+    <p>Bien cordialement,<br>Claire Garnier – Responsable logistique</p>
+   </div>
+   <div class="doc"><span class="dt">Doc 2 – Liste de colisage (dossier A)</span>
+    <table>
+     <tr><th>Article</th><th>Palettes</th><th>Poids brut / palette</th><th>Hauteur</th></tr>
+     <tr><td>Boules en verre (cartons de 12 boîtes de 6 boules)</td><td>25</td><td>280 kg</td><td>1,60 m</td></tr>
+     <tr><td>Guirlandes lumineuses (cartons de 20)</td><td>6</td><td>250 kg</td><td>1,60 m</td></tr>
+     <tr><th>Total</th><th>31</th><th colspan="2">Poids net marchandise : 7 725 kg<br>Tare (palettes, cartons, film) : 775 kg<br>Poids brut : 8 500 kg</th></tr>
+    </table>
+   </div>
+   <div class="doc" style="grid-column:1/-1"><span class="dt">Doc 3 – Fiche de demande saisie dans le TMS (modifiée par le hacker)</span>
+    <table>
+     <tr><th>Rubrique</th><th>Information saisie</th></tr>
+     <tr><td>Donneur d'ordre</td><td>Féerie Déco – Mme Garnier</td></tr>
+     <tr><td>Lieu et date d'enlèvement</td><td>Achères – lundi 14/12 à partir de 8 h</td></tr>
+     <tr><td>Lieu et date de livraison</td><td>Corbas – mercredi 16/12</td></tr>
+     <tr><td>Créneau de livraison</td><td>Sur rendez-vous, 6 h – 10 h</td></tr>
+     <tr><td>Nombre de palettes</td><td>31</td></tr>
+     <tr><td>Format des palettes</td><td>100 × 120 cm</td></tr>
+     <tr><td>Poids brut</td><td>7 725 kg</td></tr>
+     <tr><td>Gerbable</td><td>Oui</td></tr>
+     <tr><td>Nature de la marchandise</td><td>Décorations de Noël, fragiles</td></tr>
+    </table>
+   </div>
+   <div class="doc mail"><span class="dt">Doc 4 – Mail de M. Perrin, Neige Magique (dossier C)</span>
+    <p>Bonjour, merci d'organiser l'enlèvement de <b>4 palettes Europe</b> de bombes de neige artificielle (1 600 kg brut) dans notre usine de Mantes-la-Jolie, pour notre distributeur de Lesquin (59), le lundi 14/12. Les cartons portent le marquage <b>UN 1950</b> et l'étiquette en losange rouge « gaz inflammable ». Bien cordialement, J. Perrin</p>
+   </div>
+   <div class="doc"><span class="dt">Doc 5 – Extrait de la fiche de données de sécurité (FDS)</span>
+    <p><b>Rubrique 7 – Stockage :</b> conserver à l'abri des rayons du soleil. Ne pas exposer à une température supérieure à 50 °C. Ne pas percer ni brûler, même après usage.<br>
+    <b>Rubrique 14 – Transport :</b> N° ONU : UN 1950 · Désignation : AÉROSOLS · Classe : 2 (gaz).</p>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 1</h4><p class="consigne">Coche les rubriques fausses du Doc 3 (plusieurs réponses).</p>
+   <div class="multi" data-a="2,5,6,7">
+    <label><input type="checkbox" value="0"> Donneur d'ordre</label>
+    <label><input type="checkbox" value="1"> Lieu et date d'enlèvement</label>
+    <label><input type="checkbox" value="2"> Lieu et date de livraison</label>
+    <label><input type="checkbox" value="3"> Créneau de livraison</label>
+    <label><input type="checkbox" value="4"> Nombre de palettes</label>
+    <label><input type="checkbox" value="5"> Format des palettes</label>
+    <label><input type="checkbox" value="6"> Poids brut</label>
+    <label><input type="checkbox" value="7"> Gerbable</label>
+    <label><input type="checkbox" value="8"> Nature de la marchandise</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 2</h4><p class="consigne">Associe chaque définition au bon poids.</p>
+   <div class="ligne"><span>Le poids total que le camion va transporter</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">Poids net</option><option value="1">Tare</option><option value="2">Poids brut</option></select></div>
+   <div class="ligne"><span>Le poids des boules et des guirlandes seules</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Poids net</option><option value="1">Tare</option><option value="2">Poids brut</option></select></div>
+   <div class="ligne"><span>Le poids des 31 palettes en bois, des cartons et du film</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Poids net</option><option value="1">Tare</option><option value="2">Poids brut</option></select></div>
+   <div class="ligne"><span>Dans le dossier A : 775 kg</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Poids net</option><option value="1">Tare</option><option value="2">Poids brut</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 3</h4><p class="consigne">Conditionnement, emballage ou unité de manutention ?</p>
+   <div class="ligne"><span>Le carton ondulé qui regroupe 12 boîtes de boules</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Conditionnement</option><option value="1">Emballage</option><option value="2">Unité de manutention (charge palettisée)</option></select></div>
+   <div class="ligne"><span>La boîte transparente de 6 boules vendue en magasin</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Conditionnement</option><option value="1">Emballage</option><option value="2">Unité de manutention (charge palettisée)</option></select></div>
+   <div class="ligne"><span>La palette filmée de 40 cartons, déplacée au transpalette</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">Conditionnement</option><option value="1">Emballage</option><option value="2">Unité de manutention (charge palettisée)</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 4</h4><p class="consigne">Dossier C (Docs 4 et 5) : quelles contraintes liées à la marchandise dois-tu signaler ? (plusieurs réponses)</p>
+   <div class="multi" data-a="0,2,4">
+    <label><input type="checkbox" value="0"> C'est une marchandise dangereuse soumise à l'ADR (UN 1950, classe 2).</label>
+    <label><input type="checkbox" value="1"> Elle doit voyager en température dirigée, dans un camion frigorifique.</label>
+    <label><input type="checkbox" value="2"> Elle ne doit pas être exposée à la chaleur (plus de 50 °C) ni au soleil.</label>
+    <label><input type="checkbox" value="3"> C'est une denrée périssable.</label>
+    <label><input type="checkbox" value="4"> Les colis portent des étiquettes de danger qu'il faut conserver visibles.</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 5</h4><p class="consigne">Rédige le mail à Mme Garnier : remercie-la, récapitule sa demande <u>corrigée</u> (dates, palettes, poids, gerbage) et pose-lui <b>une</b> question sur une information qui manque pour préparer le transport.</p>
+   <textarea style="min-height:130px" placeholder="Objet : …&#10;Bonjour Madame Garnier,&#10;…&#10;Bien cordialement,"></textarea>
+   <div class="relecture">👥 <b>Relecture :</b> fais lire ton mail à un coéquipier ou au professeur. Écris le conseil reçu, puis améliore ton texte toi-même.<input type="text" placeholder="Conseil de (prénom) : …"></div>
+  </div>
+  <button class="btn btn-vert valider">🔑 Valider la mission</button><div class="resultat"></div>
+  <div class="bilan"><h4>📝 Mon bilan</h4>
+   <label><input type="checkbox"> Je sais vérifier une demande de transport à la source.</label><br>
+   <label><input type="checkbox"> Je distingue poids brut, poids net et tare.</label><br>
+   <label><input type="checkbox"> Je sais repérer une marchandise dangereuse.</label><br>
+   <p class="consigne">Ce que je retiens en une phrase :</p><textarea style="min-height:50px"></textarea>
+  </div>
+ </article>
+
+ <article class="mission" data-m="2" data-digit="2" data-lvl="3">
+  <div class="mhead"><span class="ico">🌍</span><div><span class="badge">Mission 2</span><h3>L'Incoterm effacé</h3></div></div>
+  <div class="lettre"><p>Féerie Déco achète des pains d'épices à un fournisseur allemand (dossier E). Mme Garnier nous transfère son mail, en anglais. GHOST_404 a effacé l'Incoterm et réécrit la fiche du dossier. Retrouve qui organise et paie le transport, puis classe les contraintes de nos dossiers. Et réponds au fournisseur… en anglais.</p><p class="sign">M. Haddad</p></div>
+  <div class="levelpick">Mon niveau : <label><input type="radio" name="lvl2" value="2"> 🟠 Indice</label><label><input type="radio" name="lvl2" value="3" checked> 🔴 Solo</label></div>
+  <div class="aide" data-lvl="2">💡 Dans un Incoterm, deux questions différentes : <b>qui paie</b> le transport principal ? et <b>où</b> le risque passe-t-il à l'acheteur ? En CPT, les réponses ne sont pas au même endroit.</div>
+  <div class="methode"><h4>📘 Fiche méthode – Les Incoterms® 2020</h4>
+<p><b>Définition :</b> règles internationales (Chambre de commerce internationale) qui répartissent entre le <b>vendeur</b> et l'<b>acheteur</b> les <b>frais</b>, les <b>risques</b> et les <b>formalités</b> d'une vente. L'Incoterm s'écrit toujours avec un lieu : « FCA Nuremberg ».</p>
+<table><tr><th>Incoterm</th><th>Qui paie le transport principal ?</th><th>Où le risque passe-t-il à l'acheteur ?</th></tr>
+<tr><td><b>EXW</b> – À l'usine</td><td>Acheteur</td><td>Chez le vendeur, marchandise mise à disposition (non chargée)</td></tr>
+<tr><td><b>FCA</b> – Franco transporteur</td><td>Acheteur</td><td>Quand le vendeur remet la marchandise au transporteur choisi par l'acheteur, au lieu convenu</td></tr>
+<tr><td><b>CPT</b> – Port payé jusqu'à</td><td>Vendeur</td><td>⚠️ Au départ, à la remise au premier transporteur</td></tr>
+<tr><td><b>CIP</b> – Port payé, assurance comprise</td><td>Vendeur (+ assurance)</td><td>Au départ, à la remise au premier transporteur</td></tr>
+<tr><td><b>DAP</b> – Rendu au lieu de destination</td><td>Vendeur</td><td>À destination, marchandise prête à être déchargée</td></tr>
+<tr><td><b>DPU</b> – Rendu déchargé</td><td>Vendeur</td><td>À destination, marchandise déchargée</td></tr>
+<tr><td><b>DDP</b> – Rendu droits acquittés</td><td>Vendeur (+ droits à l'import)</td><td>À destination</td></tr></table>
+<p>FAS, FOB, CFR et CIF sont réservés au transport <b>maritime</b> et fluvial.</p>
+<p><b>Pour le transporteur :</b> l'Incoterm dit <b>qui est notre client</b> (le donneur d'ordre qui nous paie).</p>
+<h4>📘 Les contraintes d'un transport</h4>
+<ul><li><b>Liées à la marchandise</b> : fragile, non gerbable, dangereuse, température, dimensions.</li>
+<li><b>Délai / horaire</b> : date limite, créneau de rendez-vous, horaires d'ouverture des quais.</li>
+<li><b>Réglementaires</b> : ADR, interdictions de circulation, temps de conduite.</li>
+<li><b>Accès au lieu</b> : rue étroite, zone piétonne, absence de quai, hauteur limitée.</li></ul>
+<h4>🇬🇧 Phrases utiles</h4>
+<p>We confirm the collection on… at… · Our driver, Mr…, will arrive with the truck registration… · Please find attached… · Do not hesitate to contact us. · Best regards,</p></div>
+  <div class="docs">
+   <div class="doc mail" style="grid-column:1/-1"><span class="dt">Doc 1 – Mail du fournisseur allemand, transféré par Féerie Déco</span>
+    <p><i>From:</i> Anna Weber, Lebkuchen Haus GmbH, Nürnberg (Germany)<br><i>To:</i> Claire Garnier, Féerie Déco<br><i>Subject:</i> Your order FD-1187</p>
+    <p>Dear Mrs Garnier,</p>
+    <p>Thank you for your order FD-1187. The goods – <b>12 pallets (80 × 120 cm)</b> of gingerbread and Christmas biscuits, <b>gross weight 4,800 kg</b> – will be <b>ready for collection</b> at our warehouse in Nürnberg on <b>Wednesday 9 December from 7 a.m.</b></p>
+    <p>As agreed, the delivery term is <b>FCA Nürnberg (Incoterms® 2020)</b>: please send us your carrier. Our <b>loading dock</b> is open Monday to Friday, <b>7 a.m. – 3 p.m.</b> The pallets are <b>stackable</b> (2 high maximum).</p>
+    <p>You need the goods in Achères <b>no later than</b> Friday 11 December: please make sure your carrier arrives early.</p>
+    <p>Best regards,<br>Anna Weber – Export Department</p>
+    <p class="postit" style="background:#fff59d;padding:6px 10px;border-radius:6px"><b>Note de Mme Garnier :</b> « Boréal, pouvez-vous organiser l'enlèvement à Nuremberg ? C'est nous qui vous réglons. »</p>
+   </div>
+   <div class="doc" style="grid-column:1/-1"><span class="dt">Doc 2 – Fiche du dossier E dans le TMS (modifiée par le hacker)</span>
+    <table>
+     <tr><th>Rubrique</th><th>Information saisie</th></tr>
+     <tr><td>Expéditeur</td><td>Lebkuchen Haus GmbH, Nuremberg</td></tr>
+     <tr><td>Incoterm</td><td>EXW Nuremberg</td></tr>
+     <tr><td>Donneur d'ordre (qui paie Boréal)</td><td>Lebkuchen Haus GmbH</td></tr>
+     <tr><td>Date d'enlèvement</td><td>Mercredi 9/12 à partir de 7 h</td></tr>
+     <tr><td>Horaires du quai</td><td>7 h – 17 h</td></tr>
+     <tr><td>Gerbable</td><td>Oui, 2 hauteurs maximum</td></tr>
+     <tr><td>Poids brut</td><td>4 800 kg</td></tr>
+     <tr><td>Livraison à Achères</td><td>Au plus tard le vendredi 11/12</td></tr>
+    </table>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 1</h4><p class="consigne">Traduis les expressions du mail (Doc 1).</p>
+   <div class="ligne"><span><i>ready for collection</i></span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">quai de chargement</option><option value="1">poids brut</option><option value="2">prête à être enlevée</option><option value="3">au plus tard</option><option value="4">gerbable</option></select></div>
+   <div class="ligne"><span><i>gross weight</i></span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">quai de chargement</option><option value="1">poids brut</option><option value="2">prête à être enlevée</option><option value="3">au plus tard</option><option value="4">gerbable</option></select></div>
+   <div class="ligne"><span><i>loading dock</i></span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">quai de chargement</option><option value="1">poids brut</option><option value="2">prête à être enlevée</option><option value="3">au plus tard</option><option value="4">gerbable</option></select></div>
+   <div class="ligne"><span><i>stackable</i></span><select class="q" data-a="4"><option value="">— choisis —</option><option value="0">quai de chargement</option><option value="1">poids brut</option><option value="2">prête à être enlevée</option><option value="3">au plus tard</option><option value="4">gerbable</option></select></div>
+   <div class="ligne"><span><i>no later than</i></span><select class="q" data-a="3"><option value="">— choisis —</option><option value="0">quai de chargement</option><option value="1">poids brut</option><option value="2">prête à être enlevée</option><option value="3">au plus tard</option><option value="4">gerbable</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 2</h4><p class="consigne">Coche les rubriques fausses du Doc 2 (plusieurs réponses).</p>
+   <div class="multi" data-a="1,2,4">
+    <label><input type="checkbox" value="0"> Expéditeur</label>
+    <label><input type="checkbox" value="1"> Incoterm</label>
+    <label><input type="checkbox" value="2"> Donneur d'ordre</label>
+    <label><input type="checkbox" value="3"> Date d'enlèvement</label>
+    <label><input type="checkbox" value="4"> Horaires du quai</label>
+    <label><input type="checkbox" value="5"> Gerbable</label>
+    <label><input type="checkbox" value="6"> Poids brut</label>
+    <label><input type="checkbox" value="7"> Livraison à Achères</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 3</h4><p class="consigne">Pour chaque Incoterm, qui paie le transport principal ?</p>
+   <div class="ligne"><span>EXW</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Le vendeur</option><option value="1">L'acheteur</option></select></div>
+   <div class="ligne"><span>FCA</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Le vendeur</option><option value="1">L'acheteur</option></select></div>
+   <div class="ligne"><span>CPT</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Le vendeur</option><option value="1">L'acheteur</option></select></div>
+   <div class="ligne"><span>DAP</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Le vendeur</option><option value="1">L'acheteur</option></select></div>
+   <div class="ligne"><span>DDP</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Le vendeur</option><option value="1">L'acheteur</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 4</h4><p class="consigne">Un autre client vend en <b>CPT Milan</b> : il paie le transport jusqu'à Milan. Le camion a un accident en Savoie. Qui supporte le risque ?</p>
+   <div class="qcm" data-a="2">
+    <label><input type="radio" name="m2a4" value="0"> Le vendeur, puisqu'il paie le transport.</label>
+    <label><input type="radio" name="m2a4" value="1"> Le transporteur, dans tous les cas.</label>
+    <label><input type="radio" name="m2a4" value="2"> L'acheteur : en CPT, le risque passe à l'acheteur dès la remise au premier transporteur, au départ.</label>
+    <label><input type="radio" name="m2a4" value="3"> Personne : les Incoterms ne parlent pas des risques.</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 5</h4><p class="consigne">Classe chaque contrainte de nos dossiers.</p>
+   <div class="ligne"><span>Dossier A : rendez-vous à Corbas entre 6 h et 10 h</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Liée à la marchandise</option><option value="1">Délai / horaire</option><option value="2">Réglementaire</option><option value="3">Accès au lieu de livraison</option></select></div>
+   <div class="ligne"><span>Dossier A : palettes non gerbables</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Liée à la marchandise</option><option value="1">Délai / horaire</option><option value="2">Réglementaire</option><option value="3">Accès au lieu de livraison</option></select></div>
+   <div class="ligne"><span>Dossier C : marchandise soumise à l'ADR</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">Liée à la marchandise</option><option value="1">Délai / horaire</option><option value="2">Réglementaire</option><option value="3">Accès au lieu de livraison</option></select></div>
+   <div class="ligne"><span>Dossier E : quai de Nuremberg fermé à 15 h</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Liée à la marchandise</option><option value="1">Délai / horaire</option><option value="2">Réglementaire</option><option value="3">Accès au lieu de livraison</option></select></div>
+   <div class="ligne"><span>Dossier D : boutique dans une rue piétonne du centre de Lyon</span><select class="q" data-a="3"><option value="">— choisis —</option><option value="0">Liée à la marchandise</option><option value="1">Délai / horaire</option><option value="2">Réglementaire</option><option value="3">Accès au lieu de livraison</option></select></div>
+   <div class="ligne"><span>Dossier B : magasins de Rouen sans quai de déchargement</span><select class="q" data-a="3"><option value="">— choisis —</option><option value="0">Liée à la marchandise</option><option value="1">Délai / horaire</option><option value="2">Réglementaire</option><option value="3">Accès au lieu de livraison</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 6</h4><p class="consigne">Rédige en anglais un court mail (3 à 4 phrases) à Ms Weber : confirme l'enlèvement le mercredi 9 décembre à 8 h, donne le nom du conducteur (Julien Martin) et l'immatriculation du camion (GH-512-KT).</p>
+   <textarea style="min-height:110px" placeholder="Subject: Order FD-1187 – collection on 9 December&#10;Dear Ms Weber,&#10;…&#10;Best regards,"></textarea>
+   <div class="relecture">👥 <b>Relecture :</b> fais lire ton mail à un coéquipier ou au professeur. Écris le conseil reçu, puis améliore ton texte toi-même.<input type="text" placeholder="Conseil de (prénom) : …"></div>
+  </div>
+  <button class="btn btn-vert valider">🔑 Valider la mission</button><div class="resultat"></div>
+  <div class="bilan"><h4>📝 Mon bilan</h4>
+   <label><input type="checkbox"> Je sais lire une demande de transport en anglais.</label><br>
+   <label><input type="checkbox"> Je sais dire qui paie le transport selon l'Incoterm.</label><br>
+   <label><input type="checkbox"> Je sais classer les contraintes d'un transport.</label><br>
+   <p class="consigne">Ce que je retiens en une phrase :</p><textarea style="min-height:50px"></textarea>
+  </div>
+ </article>
+ <div class="equipe-box">
+  <h3>👥 Point d'équipe – C1.1</h3>
+  <p class="consigne">Seulement quand tu as validé seul(e) les missions 1 et 2.</p>
+  <p>🔒 Mes chiffres trouvés seul(e) au 1<sup>er</sup> essai : <b class="first" data-ms="1,2">—</b></p>
+  <ol class="etapes">
+   <li>Chacun annonce ses 2 chiffres.</li>
+   <li><b>Vous avez tous les mêmes chiffres ?</b> Retourne seul(e) à la compétence suivante.</li>
+   <li><b>Des chiffres sont différents ?</b> Chacun explique sa réponse en montrant <b>la preuve dans le document</b>.</li>
+   <li>Retourne à ta place. Relis seul(e) le document. <b>C'est toi qui décides</b> si tu changes ta réponse.</li>
+  </ol>
+  <p class="consigne">Après le point d'équipe, je garde ou je change mes réponses ? Pourquoi ?</p>
+  <textarea style="min-height:60px"></textarea>
+ </div>
+</section>
+
+<!-- ============ C1.2 ============ -->
+<section id="c12">
+ <div class="pole"><h2>🚚 C1.2 – Choisir les modalités de l'opération de transport</h2><p>Mode et technique de transport · Moyens humains et matériels · Prestations associées</p></div>
+
+ <article class="mission" data-m="3" data-digit="8" data-lvl="3">
+  <div class="mhead"><span class="ico">🚛</span><div><span class="badge">Mission 3</span><h3>Les mauvais camions</h3></div></div>
+  <div class="lettre"><p>Regarde le planning d'affectation des véhicules : GHOST_404 a tout mélangé. Une semi pour trois colis, des chocolats dans un camion non réfrigéré… Refais l'affectation à partir de notre parc et des dossiers. Et révise les modes de transport : un client nous pose des questions.</p><p class="sign">M. Haddad</p></div>
+  <div class="levelpick">Mon niveau : <label><input type="radio" name="lvl3" value="2"> 🟠 Indice</label><label><input type="radio" name="lvl3" value="3" checked> 🔴 Solo</label></div>
+  <div class="aide" data-lvl="2">💡 Pour chaque dossier, élimine d'abord les véhicules impossibles (place, poids, température, ADR), puis garde le plus petit véhicule adapté.</div>
+  <div class="methode"><h4>📘 Fiche méthode – Choisir le mode, la technique et le véhicule</h4>
+<table><tr><th>Mode</th><th>Points forts</th><th>Points faibles</th></tr>
+<tr><td><b>Routier</b></td><td>Porte-à-porte, souple, rapide en Europe</td><td>Coût à la tonne, pollution, embouteillages</td></tr>
+<tr><td><b>Ferroviaire</b></td><td>Gros volumes, longues distances, moins de CO₂</td><td>Pas de porte-à-porte, horaires fixes</td></tr>
+<tr><td><b>Fluvial</b></td><td>Très gros volumes, très peu cher, écologique</td><td>Lent, limité aux voies navigables</td></tr>
+<tr><td><b>Maritime</b></td><td>Intercontinental, conteneurs, le moins cher à la tonne</td><td>Très lent (plusieurs semaines)</td></tr>
+<tr><td><b>Aérien</b></td><td>Le plus rapide sur longue distance</td><td>Très cher, petits volumes</td></tr></table>
+<p><b>Les techniques du transport routier :</b></p>
+<ul><li><b>Messagerie</b> : petits envois (colis, quelques centaines de kilos), regroupés sur des plateformes puis redistribués.</li>
+<li><b>Lot partiel (groupage)</b> : quelques palettes ; le camion est partagé entre plusieurs clients.</li>
+<li><b>Lot complet</b> : un camion entier pour un seul client, de l'enlèvement à la livraison, sans rupture de charge.</li></ul>
+<p><b>Les véhicules :</b> <b>VUL</b> (véhicule utilitaire léger, 3,5 t maximum) · <b>porteur</b> (camion d'un seul tenant) · <b>ensemble articulé</b> (tracteur + semi-remorque de 13,60 m). <b>Carrosseries :</b> fourgon ou caisse rigide · <b>tautliner</b> (bâché, chargement par le côté) · <b>frigorifique</b> (température dirigée, attestation <b>ATP</b>) · <b>équipé ADR</b> (matières dangereuses). Le <b>hayon élévateur</b> sert à décharger là où il n'y a pas de quai.</p>
+<p><b>Règle d'or :</b> on choisit le véhicule <u>adapté</u> à la marchandise et au lieu… puis le <u>moins coûteux</u> : on n'envoie pas une semi pour 12 palettes.</p></div>
+  <div class="docs">
+   <div class="doc" style="grid-column:1/-1"><span class="dt">Doc 1 – Parc de véhicules de l'agence d'Achères</span>
+    <table>
+     <tr><th>Véhicule</th><th>Type</th><th>Charge utile</th><th>Capacité (palettes 80 × 120)</th><th>Équipements</th></tr>
+     <tr><td><b>V1</b></td><td>VUL fourgon 3,5 t</td><td>1 100 kg</td><td>3</td><td>—</td></tr>
+     <tr><td><b>V2</b></td><td>Porteur 19 t caisse rigide</td><td>9 000 kg</td><td>18</td><td>Hayon élévateur</td></tr>
+     <tr><td><b>V3</b></td><td>Porteur 19 t frigorifique (−20 °C à +20 °C)</td><td>8 000 kg</td><td>16</td><td>Hayon, attestation ATP</td></tr>
+     <tr><td><b>V4</b></td><td>Tracteur + semi-remorque tautliner 13,60 m</td><td>25 000 kg</td><td>33</td><td>Pas de hayon</td></tr>
+     <tr><td><b>V5</b></td><td>Porteur 12 t bâché</td><td>5 500 kg</td><td>12</td><td>Équipement ADR (extincteurs, panneaux orange, kit ADR)</td></tr>
+    </table>
+   </div>
+   <div class="doc"><span class="dt">Doc 2 – Les dossiers à affecter</span>
+    <ul>
+     <li><b>A</b> : 31 palettes non gerbables, 8 500 kg, Achères → Corbas (quais).</li>
+     <li><b>B</b> : 6 palettes de chocolats, 2 100 kg, à transporter entre +15 °C et +18 °C ; 3 magasins à Rouen, sans quai.</li>
+     <li><b>C</b> : 4 palettes d'aérosols UN 1950 (ADR), 1 600 kg, Mantes → Lesquin.</li>
+     <li><b>D</b> : 3 colis de lampes, 120 kg au total, Saint-Germain → une boutique de Lyon.</li>
+     <li><b>E</b> : 12 palettes gerbables, 4 800 kg, Nuremberg → Achères.</li>
+    </ul>
+   </div>
+   <div class="doc postit"><span class="dt">Doc 3 – Planning d'affectation (modifié par le hacker)</span>
+    <p>A → V2<br>B → V1<br>C → V3<br>D → V4 (lot complet)<br>E → V2</p>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 1</h4><p class="consigne">Choisis le bon véhicule (ou la bonne solution) pour chaque dossier.</p>
+   <div class="ligne"><span>Dossier A</span><select class="q" data-a="3"><option value="">— choisis —</option><option value="0">V1 – VUL fourgon</option><option value="1">V2 – Porteur caisse + hayon</option><option value="2">V3 – Porteur frigorifique</option><option value="3">V4 – Semi tautliner</option><option value="4">V5 – Porteur équipé ADR</option><option value="5">Sous-traiter en messagerie</option></select></div>
+   <div class="ligne"><span>Dossier B</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">V1 – VUL fourgon</option><option value="1">V2 – Porteur caisse + hayon</option><option value="2">V3 – Porteur frigorifique</option><option value="3">V4 – Semi tautliner</option><option value="4">V5 – Porteur équipé ADR</option><option value="5">Sous-traiter en messagerie</option></select></div>
+   <div class="ligne"><span>Dossier C</span><select class="q" data-a="4"><option value="">— choisis —</option><option value="0">V1 – VUL fourgon</option><option value="1">V2 – Porteur caisse + hayon</option><option value="2">V3 – Porteur frigorifique</option><option value="3">V4 – Semi tautliner</option><option value="4">V5 – Porteur équipé ADR</option><option value="5">Sous-traiter en messagerie</option></select></div>
+   <div class="ligne"><span>Dossier D</span><select class="q" data-a="5"><option value="">— choisis —</option><option value="0">V1 – VUL fourgon</option><option value="1">V2 – Porteur caisse + hayon</option><option value="2">V3 – Porteur frigorifique</option><option value="3">V4 – Semi tautliner</option><option value="4">V5 – Porteur équipé ADR</option><option value="5">Sous-traiter en messagerie</option></select></div>
+   <div class="ligne"><span>Dossier E</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">V1 – VUL fourgon</option><option value="1">V2 – Porteur caisse + hayon</option><option value="2">V3 – Porteur frigorifique</option><option value="3">V4 – Semi tautliner</option><option value="4">V5 – Porteur équipé ADR</option><option value="5">Sous-traiter en messagerie</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 2</h4><p class="consigne">Quelle technique de transport routier ?</p>
+   <div class="ligne"><span>31 palettes, un seul expéditeur, un seul destinataire, sans arrêt intermédiaire</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">Messagerie</option><option value="1">Lot partiel (groupage)</option><option value="2">Lot complet</option></select></div>
+   <div class="ligne"><span>3 colis de 40 kg pour une boutique</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Messagerie</option><option value="1">Lot partiel (groupage)</option><option value="2">Lot complet</option></select></div>
+   <div class="ligne"><span>4 palettes (dossier F) chargées dans un camion qui transporte aussi les marchandises d'autres clients</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Messagerie</option><option value="1">Lot partiel (groupage)</option><option value="2">Lot complet</option></select></div>
+   <div class="ligne"><span>15 cartons de 10 kg à livrer à 15 adresses différentes en France</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Messagerie</option><option value="1">Lot partiel (groupage)</option><option value="2">Lot complet</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 3</h4><p class="consigne">Un client nous demande conseil. Quel mode de transport ?</p>
+   <div class="ligne"><span>2 conteneurs de sapins artificiels fabriqués en Chine, à livrer au Havre ; délai de 5 semaines accepté ; prix le plus bas possible</span><select class="q" data-a="3"><option value="">— choisis —</option><option value="0">Routier</option><option value="1">Ferroviaire</option><option value="2">Fluvial</option><option value="3">Maritime</option><option value="4">Aérien</option></select></div>
+   <div class="ligne"><span>40 kg de pièces urgentes pour réparer une machine de chocolaterie à Montréal, demain</span><select class="q" data-a="4"><option value="">— choisis —</option><option value="0">Routier</option><option value="1">Ferroviaire</option><option value="2">Fluvial</option><option value="3">Maritime</option><option value="4">Aérien</option></select></div>
+   <div class="ligne"><span>800 tonnes de sel de déneigement, du port de Rouen à Gennevilliers, par la Seine, sans urgence</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">Routier</option><option value="1">Ferroviaire</option><option value="2">Fluvial</option><option value="3">Maritime</option><option value="4">Aérien</option></select></div>
+   <div class="ligne"><span>Chaque semaine, 40 semi-remorques chargées sur un train entre le Luxembourg et Perpignan</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Routier</option><option value="1">Ferroviaire</option><option value="2">Fluvial</option><option value="3">Maritime</option><option value="4">Aérien</option></select></div>
+   <div class="ligne"><span>6 palettes de chocolats de Poissy à Rouen, à livrer dans 3 magasins</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Routier</option><option value="1">Ferroviaire</option><option value="2">Fluvial</option><option value="3">Maritime</option><option value="4">Aérien</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 4</h4><p class="consigne">Pourquoi le dossier D part-il en messagerie et pas dans un de nos camions ?</p>
+   <div class="qcm" data-a="1">
+    <label><input type="radio" name="m3a4" value="0"> Parce que la messagerie est toujours plus rapide.</label>
+    <label><input type="radio" name="m3a4" value="1"> Parce que 120 kg ne remplissent pas un camion : il est moins cher de grouper ces colis avec ceux d'autres clients.</label>
+    <label><input type="radio" name="m3a4" value="2"> Parce que les lampes sont des marchandises dangereuses.</label>
+    <label><input type="radio" name="m3a4" value="3"> Parce que Lyon est à l'étranger.</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 5</h4><p class="consigne">Justifie à M. Haddad le choix du véhicule du dossier B avec <b>trois</b> critères tirés des documents.</p>
+   <textarea style="min-height:100px" placeholder="Pour le dossier B, je choisis… car…&#10;1. …&#10;2. …&#10;3. …"></textarea>
+  </div>
+  <button class="btn btn-vert valider">🔑 Valider la mission</button><div class="resultat"></div>
+  <div class="bilan"><h4>📝 Mon bilan</h4>
+   <label><input type="checkbox"> Je sais choisir un véhicule adapté à la marchandise et au lieu.</label><br>
+   <label><input type="checkbox"> Je distingue messagerie, lot partiel et lot complet.</label><br>
+   <label><input type="checkbox"> Je connais les atouts de chaque mode de transport.</label><br>
+   <p class="consigne">Ce que je retiens en une phrase :</p><textarea style="min-height:50px"></textarea>
+  </div>
+ </article>
+
+ <article class="mission" data-m="4" data-digit="4" data-lvl="3">
+  <div class="mhead"><span class="ico">🪪</span><div><span class="badge">Mission 4</span><h3>Les conducteurs piégés</h3></div></div>
+  <div class="lettre"><p>Le hacker a aussi affecté les conducteurs du lundi 14/12 au hasard. Un conducteur sans le bon permis ou sans formation, c'est une amende… et un danger. Refais les affectations des dossiers A, B et C. Liste aussi les prestations associées à prévoir : nos clients en ont demandé plusieurs.</p><p class="sign">M. Haddad</p></div>
+  <div class="levelpick">Mon niveau : <label><input type="radio" name="lvl4" value="2"> 🟠 Indice</label><label><input type="radio" name="lvl4" value="3" checked> 🔴 Solo</label></div>
+  <div class="aide" data-lvl="2">💡 Vérifie trois choses pour chaque conducteur : le permis, la <b>date de validité</b> de la FCO (nous sommes en décembre 2026) et le certificat ADR.</div>
+  <div class="methode"><h4>📘 Fiche méthode – Les moyens humains</h4>
+<table><tr><th>Permis</th><th>Ce qu'il permet de conduire</th></tr>
+<tr><td><b>B</b></td><td>Véhicule de 3,5 t maximum (PTAC) : VUL</td></tr>
+<tr><td><b>C1</b></td><td>Camion entre 3,5 t et 7,5 t</td></tr>
+<tr><td><b>C</b></td><td>Porteur de plus de 3,5 t</td></tr>
+<tr><td><b>CE</b></td><td>Ensemble articulé (tracteur + semi-remorque) ou porteur + remorque</td></tr></table>
+<p><b>FIMO / FCO :</b> pour conduire un véhicule de <b>plus de 3,5 t</b> en transport de marchandises, il faut la <b>FIMO</b> (formation initiale), puis la <b>FCO</b> (formation continue) <b>tous les 5 ans</b>. FCO expirée = interdiction de conduire un poids lourd. Pour un VUL (3,5 t maximum), le permis B suffit.</p>
+<p><b>Certificat ADR :</b> obligatoire pour transporter des marchandises dangereuses (au-delà des seuils d'exemption). Valable 5 ans.</p>
+<p><b>Documents à bord :</b> lettre de voiture (transport national) ou <b>CMR</b> (transport international) · pour l'ADR : document de transport avec le n° ONU, <b>consignes écrites</b>, certificat ADR du conducteur · pour le frigorifique : attestation <b>ATP</b> du véhicule.</p>
+<h4>📘 Les prestations associées</h4>
+<p>Ce qu'on vend <u>en plus</u> du transport : hayon élévateur · prise de rendez-vous · manutention / déchargement · <b>assurance ad valorem</b> (couvre la valeur réelle de la marchandise, au-delà des indemnités prévues par la loi) · <b>échange de palettes</b> (on reprend autant de palettes vides qu'on en livre) · stockage · emballage · formalités douanières.</p></div>
+  <div class="docs">
+   <div class="doc" style="grid-column:1/-1"><span class="dt">Doc 1 – Les conducteurs disponibles le lundi 14/12</span>
+    <table>
+     <tr><th>Conducteur</th><th>Permis</th><th>FCO valable jusqu'au</th><th>Certificat ADR</th></tr>
+     <tr><td>Julien M.</td><td>B, C, CE</td><td>03/2028</td><td>Non</td></tr>
+     <tr><td>Sofia R.</td><td>B, C</td><td>09/2027</td><td>Oui (06/2028)</td></tr>
+     <tr><td>Kevin T.</td><td>B, C, CE</td><td>10/2026</td><td>Non</td></tr>
+     <tr><td>Nadia B.</td><td>B, C</td><td>05/2029</td><td>Non</td></tr>
+     <tr><td>Marc L.</td><td>B</td><td>—</td><td>Non</td></tr>
+    </table>
+   </div>
+   <div class="doc postit"><span class="dt">Doc 2 – Affectations (modifiées par le hacker)</span>
+    <p>Dossier A (semi V4) → Kevin<br>Dossier B (porteur frigo V3) → Marc<br>Dossier C (porteur ADR V5) → Nadia</p>
+   </div>
+   <div class="doc mail"><span class="dt">Doc 3 – Demandes particulières des clients</span>
+    <ul>
+     <li>Chocolaterie Vernet : « Nos 3 magasins de Rouen n'ont pas de quai. »</li>
+     <li>Féerie Déco : « Les boules en verre valent 65 000 €. Nous voulons être remboursés de leur valeur réelle en cas de casse. »</li>
+     <li>Lumi'Noël Corbas : « Livraison uniquement sur créneau réservé. »</li>
+     <li>Neige Magique : « Votre conducteur nous rapporte 4 palettes vides en échange des 4 palettes livrées. »</li>
+     <li>Sapins &amp; Co : « Gardez nos palettes 3 jours chez vous avant la livraison. »</li>
+    </ul>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 1</h4><p class="consigne">Choisis le conducteur de chaque dossier.</p>
+   <div class="ligne"><span>Dossier A – semi-remorque V4</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Julien</option><option value="1">Sofia</option><option value="2">Kevin</option><option value="3">Nadia</option><option value="4">Marc</option></select></div>
+   <div class="ligne"><span>Dossier B – porteur frigorifique V3</span><select class="q" data-a="3"><option value="">— choisis —</option><option value="0">Julien</option><option value="1">Sofia</option><option value="2">Kevin</option><option value="3">Nadia</option><option value="4">Marc</option></select></div>
+   <div class="ligne"><span>Dossier C – porteur ADR V5</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Julien</option><option value="1">Sofia</option><option value="2">Kevin</option><option value="3">Nadia</option><option value="4">Marc</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 2</h4><p class="consigne">Kevin veut prendre le dossier A : « J'ai le permis CE ! ». Que lui réponds-tu ?</p>
+   <div class="qcm" data-a="3">
+    <label><input type="radio" name="m4a2" value="0"> « D'accord, le permis CE suffit. »</label>
+    <label><input type="radio" name="m4a2" value="1"> « Non, il faut le certificat ADR pour conduire une semi. »</label>
+    <label><input type="radio" name="m4a2" value="2"> « D'accord, mais seulement si tu roules moins de 4 h 30. »</label>
+    <label><input type="radio" name="m4a2" value="3"> « Non : ta FCO a expiré en octobre 2026. Tant que tu ne l'as pas refaite, tu ne peux pas conduire de poids lourd. »</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 3</h4><p class="consigne">Kevin peut-il conduire le VUL V1 (3,5 t) pour une petite livraison ?</p>
+   <div class="qcm" data-a="0">
+    <label><input type="radio" name="m4a3" value="0"> Oui : pour un véhicule de 3,5 t maximum, le permis B suffit et la FCO n'est pas obligatoire.</label>
+    <label><input type="radio" name="m4a3" value="1"> Non : sans FCO, il ne peut conduire aucun véhicule.</label>
+    <label><input type="radio" name="m4a3" value="2"> Non : il faut le permis C1 pour un VUL.</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 4</h4><p class="consigne">Quelle prestation associée répond à chaque demande (Doc 3) ?</p>
+   <div class="ligne"><span>Magasins de Rouen sans quai</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Hayon élévateur</option><option value="1">Assurance ad valorem</option><option value="2">Prise de rendez-vous</option><option value="3">Échange de palettes</option><option value="4">Stockage</option></select></div>
+   <div class="ligne"><span>Remboursement de la valeur réelle des boules</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Hayon élévateur</option><option value="1">Assurance ad valorem</option><option value="2">Prise de rendez-vous</option><option value="3">Échange de palettes</option><option value="4">Stockage</option></select></div>
+   <div class="ligne"><span>Livraison sur créneau réservé</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">Hayon élévateur</option><option value="1">Assurance ad valorem</option><option value="2">Prise de rendez-vous</option><option value="3">Échange de palettes</option><option value="4">Stockage</option></select></div>
+   <div class="ligne"><span>4 palettes vides rapportées</span><select class="q" data-a="3"><option value="">— choisis —</option><option value="0">Hayon élévateur</option><option value="1">Assurance ad valorem</option><option value="2">Prise de rendez-vous</option><option value="3">Échange de palettes</option><option value="4">Stockage</option></select></div>
+   <div class="ligne"><span>Palettes gardées 3 jours avant la livraison</span><select class="q" data-a="4"><option value="">— choisis —</option><option value="0">Hayon élévateur</option><option value="1">Assurance ad valorem</option><option value="2">Prise de rendez-vous</option><option value="3">Échange de palettes</option><option value="4">Stockage</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 5</h4><p class="consigne">Quels documents Sofia doit-elle avoir à bord pour le dossier C ? (plusieurs réponses)</p>
+   <div class="multi" data-a="0,1,2">
+    <label><input type="checkbox" value="0"> La lettre de voiture, avec le n° ONU de la marchandise</label>
+    <label><input type="checkbox" value="1"> Les consignes écrites ADR</label>
+    <label><input type="checkbox" value="2"> Son certificat de formation ADR</label>
+    <label><input type="checkbox" value="3"> L'attestation ATP</label>
+    <label><input type="checkbox" value="4"> La CMR (transport international)</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 6</h4><p class="consigne">Rédige la note d'affectation pour M. Haddad : pour les dossiers A, B et C, indique le véhicule, le conducteur et <b>une</b> justification.</p>
+   <textarea style="min-height:110px" placeholder="Dossier A : véhicule … – conducteur … car …&#10;Dossier B : …&#10;Dossier C : …"></textarea>
+  </div>
+  <button class="btn btn-vert valider">🔑 Valider la mission</button><div class="resultat"></div>
+  <div class="bilan"><h4>📝 Mon bilan</h4>
+   <label><input type="checkbox"> Je sais vérifier le permis, la FCO et l'ADR d'un conducteur.</label><br>
+   <label><input type="checkbox"> Je sais associer une prestation à une demande du client.</label><br>
+   <label><input type="checkbox"> Je connais les documents à bord pour un transport ADR.</label><br>
+   <p class="consigne">Ce que je retiens en une phrase :</p><textarea style="min-height:50px"></textarea>
+  </div>
+ </article>
+ <div class="equipe-box">
+  <h3>👥 Point d'équipe – C1.2</h3>
+  <p class="consigne">Seulement quand tu as validé seul(e) les missions 3 et 4.</p>
+  <p>🔒 Mes chiffres trouvés seul(e) au 1<sup>er</sup> essai : <b class="first" data-ms="3,4">—</b></p>
+  <ol class="etapes">
+   <li>Chacun annonce ses 2 chiffres.</li>
+   <li><b>Vous avez tous les mêmes chiffres ?</b> Retourne seul(e) à la compétence suivante.</li>
+   <li><b>Des chiffres sont différents ?</b> Chacun explique sa réponse en montrant <b>la preuve dans le document</b>.</li>
+   <li>Retourne à ta place. Relis seul(e) le document. <b>C'est toi qui décides</b> si tu changes ta réponse.</li>
+  </ol>
+  <p class="consigne">Après le point d'équipe, je garde ou je change mes réponses ? Pourquoi ?</p>
+  <textarea style="min-height:60px"></textarea>
+ </div>
+</section>
+
+<!-- ============ C1.3 ============ -->
+<section id="c13">
+ <div class="pole"><h2>🗺️ C1.3 – Optimiser l'offre de transport</h2><p>Itinéraire · Temps de conduite, de repos et de travail · Plan de chargement</p></div>
+
+ <article class="mission" data-m="5" data-digit="1" data-lvl="3">
+  <div class="mhead"><span class="ico">🧭</span><div><span class="badge">Mission 5</span><h3>L'itinéraire détourné</h3></div></div>
+  <div class="lettre"><p>Pour le dossier A, GHOST_404 a choisi l'itinéraire le plus court… sans regarder la hauteur de notre semi. Choisis le bon itinéraire et calcule les durées de conduite. Vérifie aussi les interdictions de circulation : il a programmé des départs les jours fériés.</p><p class="sign">M. Haddad</p></div>
+  <div class="levelpick">Mon niveau : <label><input type="radio" name="lvl5" value="2"> 🟠 Indice</label><label><input type="radio" name="lvl5" value="3" checked> 🔴 Solo</label></div>
+  <div class="aide" data-lvl="2">💡 Durée = distance ÷ vitesse moyenne. Le résultat est en heures décimales : 0,5 h = 30 min, pas 50 min. Pour les jours fériés, l'interdiction commence <b>la veille à 22 h</b>.</div>
+  <div class="methode"><h4>📘 Fiche méthode – Choisir un itinéraire</h4>
+<p><b>Les critères :</b> distance · durée · coût (carburant, péages) · <b>restrictions</b> (hauteur ou tonnage limité, tunnels interdits aux matières dangereuses, centres-villes) · sécurité et confort du conducteur.</p>
+<p><b>Calculer une durée de conduite :</b> durée (h) = distance (km) ÷ vitesse moyenne (km/h).<br>Exemple : 210 km ÷ 70 km/h = 3 h. · 245 km ÷ 70 km/h = 3,5 h = <b>3 h 30</b> (0,5 × 60 = 30 min).</p>
+<p><b>Interdictions de circulation en France</b> pour les véhicules de transport de marchandises de <b>plus de 7,5 t</b> (PTAC), sur tout le réseau :</p>
+<ul><li>du <b>samedi 22 h</b> au <b>dimanche 22 h</b> ;</li>
+<li>de la <b>veille d'un jour férié à 22 h</b> au <b>jour férié à 22 h</b>.</li></ul>
+<p class="note">Des dérogations existent (par exemple pour certaines denrées périssables). Les dossiers de cette mission n'en bénéficient pas.</p></div>
+  <div class="docs">
+   <div class="doc" style="grid-column:1/-1"><span class="dt">Doc 1 – Itinéraires proposés par le logiciel : Achères → Corbas (dossier A)</span>
+    <table>
+     <tr><th>Itinéraire</th><th>Distance</th><th>Péages PL (aller)</th><th>Remarques</th></tr>
+     <tr><td><b>1</b> – Autoroutes A13 / A6</td><td>490 km</td><td>95 €</td><td>Aucune restriction</td></tr>
+     <tr><td><b>2</b> – Par la N104 et l'A6</td><td>470 km</td><td>88 €</td><td>⚠️ Passage sous un pont limité à <b>3,80 m</b></td></tr>
+     <tr><td><b>3</b> – Routes nationales</td><td>455 km</td><td>0 €</td><td>Traversée de 14 agglomérations · conduite estimée : 8 h 40</td></tr>
+    </table>
+   </div>
+   <div class="doc"><span class="dt">Doc 2 – Caractéristiques de la semi V4</span>
+    <p>Hauteur : <b>4,00 m</b> · Longueur : 16,50 m · PTAC : 40 t<br>Vitesse moyenne retenue pour le planning sur autoroute : <b>70 km/h</b></p>
+   </div>
+   <div class="doc postit"><span class="dt">Doc 3 – Planning des départs (modifié par le hacker)</span>
+    <p>Dossier A : itinéraire 2 retenu (le plus court).<br>Retours à vide prévus : samedi 19/12 à 23 h · jeudi 24/12 à 23 h · vendredi 25/12 à 15 h.</p>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 1</h4><p class="consigne">Quel itinéraire choisis-tu pour le dossier A ?</p>
+   <div class="qcm" data-a="0">
+    <label><input type="radio" name="m5a1" value="0"> L'itinéraire 1 : pas de restriction, et un temps de conduite bien plus court que par les nationales.</label>
+    <label><input type="radio" name="m5a1" value="1"> L'itinéraire 2 : c'est le plus court et il coûte moins cher en péages.</label>
+    <label><input type="radio" name="m5a1" value="2"> L'itinéraire 3 : il n'y a pas de péage, donc c'est toujours le moins cher.</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 2</h4><p class="consigne">Pourquoi l'itinéraire 2 est-il impossible ?</p>
+   <div class="qcm" data-a="2">
+    <label><input type="radio" name="m5a2" value="0"> Parce que la N104 est interdite aux camions le lundi.</label>
+    <label><input type="radio" name="m5a2" value="1"> Parce que les péages sont trop chers.</label>
+    <label><input type="radio" name="m5a2" value="2"> Parce que la semi mesure 4,00 m de haut et que le pont est limité à 3,80 m.</label>
+    <label><input type="radio" name="m5a2" value="3"> Parce que le camion est trop lourd pour le pont.</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 3</h4><p class="consigne">Calcule les durées de conduite à 70 km/h.</p>
+   <div class="ligne"><span>Itinéraire 1 : 490 km</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">6 h 30</option><option value="1">7 h</option><option value="2">7 h 30</option><option value="3">6 h 50</option></select></div>
+   <div class="ligne"><span>Dossier C : Mantes-la-Jolie → Lesquin, 245 km</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">3 h 05</option><option value="1">3 h 50</option><option value="2">3 h 30</option><option value="3">3 h 15</option></select></div>
+   <div class="ligne"><span>Dossier B : Poissy → Rouen, 105 km</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">1 h 30</option><option value="1">1 h 50</option><option value="2">1 h 05</option><option value="3">1 h 15</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 4</h4><p class="consigne">Pour la semi V4 (plus de 7,5 t), le départ est-il autorisé ?</p>
+   <div class="ligne"><span>Samedi 12/12 à 21 h</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Départ autorisé</option><option value="1">Départ interdit</option></select></div>
+   <div class="ligne"><span>Samedi 19/12 à 23 h</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Départ autorisé</option><option value="1">Départ interdit</option></select></div>
+   <div class="ligne"><span>Dimanche 20/12 à 22 h 30</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Départ autorisé</option><option value="1">Départ interdit</option></select></div>
+   <div class="ligne"><span>Jeudi 24/12 à 23 h</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Départ autorisé</option><option value="1">Départ interdit</option></select></div>
+   <div class="ligne"><span>Vendredi 25/12 à 15 h</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Départ autorisé</option><option value="1">Départ interdit</option></select></div>
+   <div class="ligne"><span>Vendredi 25/12 à 22 h 30</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Départ autorisé</option><option value="1">Départ interdit</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 5</h4><p class="consigne">Pour le dossier C (ADR), le GPS propose un tunnel interdit aux marchandises dangereuses. Que fais-tu ?</p>
+   <div class="qcm" data-a="1">
+    <label><input type="radio" name="m5a5" value="0"> On passe quand même : 4 palettes, c'est peu.</label>
+    <label><input type="radio" name="m5a5" value="1"> On choisit un itinéraire de contournement autorisé et on l'indique au conducteur sur la feuille de route.</label>
+    <label><input type="radio" name="m5a5" value="2"> On passe la nuit, quand il y a moins de monde.</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 6</h4><p class="consigne">Explique à M. Haddad ton choix d'itinéraire pour le dossier A, avec <b>trois</b> arguments chiffrés tirés des documents.</p>
+   <textarea style="min-height:100px" placeholder="Je retiens l'itinéraire … car …"></textarea>
+  </div>
+  <button class="btn btn-vert valider">🔑 Valider la mission</button><div class="resultat"></div>
+  <div class="bilan"><h4>📝 Mon bilan</h4>
+   <label><input type="checkbox"> Je sais comparer des itinéraires avec plusieurs critères.</label><br>
+   <label><input type="checkbox"> Je sais calculer une durée et convertir les heures décimales.</label><br>
+   <label><input type="checkbox"> Je connais les interdictions de circulation des poids lourds.</label><br>
+   <p class="consigne">Ce que je retiens en une phrase :</p><textarea style="min-height:50px"></textarea>
+  </div>
+ </article>
+
+ <article class="mission" data-m="6" data-digit="9" data-lvl="3">
+  <div class="mhead"><span class="ico">⏱️</span><div><span class="badge">Mission 6</span><h3>La feuille de route trafiquée</h3></div></div>
+  <div class="lettre"><p>Voici la feuille de route de Julien pour le dossier A. GHOST_404 l'a modifiée : si Julien la suit, il sera en infraction au premier contrôle. Repère les infractions, refais les horaires et vérifie combien d'heures il pourra encore conduire vendredi.</p><p class="sign">M. Haddad</p></div>
+  <div class="levelpick">Mon niveau : <label><input type="radio" name="lvl6" value="2"> 🟠 Indice</label><label><input type="radio" name="lvl6" value="3" checked> 🔴 Solo</label></div>
+  <div class="aide" data-lvl="2">💡 Pour vendredi, vérifie trois limites : la limite du jour, la limite de la semaine (56 h) et la limite <b>sur deux semaines</b> (90 h). La plus petite gagne.</div>
+  <div class="methode"><h4>📘 Fiche méthode – Temps de conduite et de repos (règlement européen)</h4>
+<table><tr><th>Règle</th><th>Limite</th></tr>
+<tr><td>Conduite continue</td><td><b>4 h 30</b> au maximum, puis une <b>pause de 45 min</b> (ou 15 min puis 30 min)</td></tr>
+<tr><td>Conduite par jour</td><td><b>9 h</b> (possible <b>10 h, deux fois par semaine</b>)</td></tr>
+<tr><td>Conduite par semaine</td><td><b>56 h</b></td></tr>
+<tr><td>Conduite sur deux semaines de suite</td><td><b>90 h</b></td></tr>
+<tr><td>Repos journalier</td><td><b>11 h</b> (réduit à 9 h, trois fois au plus entre deux repos hebdomadaires)</td></tr>
+<tr><td>Repos hebdomadaire</td><td>45 h (normal)</td></tr></table>
+<p><b>Le chronotachygraphe</b> enregistre 4 activités : 🚚 conduite · ⚒️ autres travaux (chargement, déchargement, contrôle du véhicule, documents) · ⊠ disponibilité · 🛏️ pause et repos.</p>
+<p><b>Temps de travail</b> = conduite + autres travaux. Une pause n'est pas du travail.</p></div>
+  <div class="docs">
+   <div class="doc" style="grid-column:1/-1"><span class="dt">Doc 1 – Feuille de route de Julien, lundi 14/12 (modifiée par le hacker)</span>
+    <table>
+     <tr><th>Horaire</th><th>Activité</th></tr>
+     <tr><td>7 h 30 – 8 h 00</td><td>Prise de service, contrôle du véhicule</td></tr>
+     <tr><td>8 h 00 – 9 h 00</td><td>Chargement à Achères (Féerie Déco)</td></tr>
+     <tr><td>9 h 00 – 14 h 30</td><td>Conduite (A13 puis A6)</td></tr>
+     <tr><td>14 h 30 – 14 h 45</td><td>Pause</td></tr>
+     <tr><td>14 h 45 – 16 h 15</td><td>Conduite jusqu'à l'aire poids lourds de Corbas</td></tr>
+     <tr><td>16 h 15 – 16 h 30</td><td>Documents de bord, stationnement</td></tr>
+     <tr><td>16 h 30 – 5 h 00</td><td>Repos journalier</td></tr>
+     <tr><td>Mardi 6 h 00</td><td>Rendez-vous chez Lumi'Noël, déchargement</td></tr>
+    </table>
+   </div>
+   <div class="doc"><span class="dt">Doc 2 – Relevé de conduite de Julien</span>
+    <p><b>Semaine précédente</b> (du 7 au 11/12) : 50 h de conduite.<br><b>Cette semaine :</b> lundi 7 h · mardi 8 h · mercredi 9 h · jeudi 10 h · vendredi : ?</p>
+    <p class="note">Julien n'a pas encore utilisé de journée à 10 h cette semaine avant jeudi.</p>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 1</h4><p class="consigne">Quelles infractions contient la feuille de route du Doc 1 ? (plusieurs réponses)</p>
+   <div class="multi" data-a="0,1">
+    <label><input type="checkbox" value="0"> La conduite continue dépasse 4 h 30.</label>
+    <label><input type="checkbox" value="1"> La pause est trop courte.</label>
+    <label><input type="checkbox" value="2"> La conduite de la journée dépasse 9 h.</label>
+    <label><input type="checkbox" value="3"> Le repos journalier est inférieur à 11 h.</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 2</h4><p class="consigne">Refais la journée correctement : départ à 9 h, 4 h 30 de conduite, pause de 45 min, puis le reste des 7 h de conduite.</p>
+   <div class="ligne"><span>Heure de début de la pause</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">13 h 00</option><option value="1">13 h 30</option><option value="2">14 h 00</option><option value="3">14 h 30</option></select></div>
+   <div class="ligne"><span>Heure de reprise de la conduite</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">14 h 00</option><option value="1">14 h 30</option><option value="2">14 h 15</option><option value="3">13 h 45</option></select></div>
+   <div class="ligne"><span>Heure d'arrivée à l'aire de Corbas</span><select class="q" data-a="3"><option value="">— choisis —</option><option value="0">16 h 15</option><option value="1">16 h 30</option><option value="2">17 h 15</option><option value="3">16 h 45</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 3</h4><p class="consigne">Avec les horaires corrigés, Julien termine son service à 17 h 00. À quelle heure peut-il reprendre le travail mardi au plus tôt, avec un repos journalier <b>normal</b> ?</p>
+   <div class="qcm" data-a="2">
+    <label><input type="radio" name="m6a3" value="0"> 2 h 00</label>
+    <label><input type="radio" name="m6a3" value="1"> 3 h 00</label>
+    <label><input type="radio" name="m6a3" value="2"> 4 h 00</label>
+    <label><input type="radio" name="m6a3" value="3"> 6 h 00</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 4</h4><p class="consigne">Quelle activité le chronotachygraphe doit-il enregistrer ?</p>
+   <div class="ligne"><span>Chargement des palettes à Achères</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Conduite</option><option value="1">Autre travail</option><option value="2">Pause / repos</option></select></div>
+   <div class="ligne"><span>Rouler sur l'A6</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">Conduite</option><option value="1">Autre travail</option><option value="2">Pause / repos</option></select></div>
+   <div class="ligne"><span>Pause de 45 min sur une aire</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">Conduite</option><option value="1">Autre travail</option><option value="2">Pause / repos</option></select></div>
+   <div class="ligne"><span>Contrôle du véhicule avant le départ</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Conduite</option><option value="1">Autre travail</option><option value="2">Pause / repos</option></select></div>
+   <div class="ligne"><span>Nuit dans la cabine à Corbas</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">Conduite</option><option value="1">Autre travail</option><option value="2">Pause / repos</option></select></div>
+   <div class="ligne"><span>Déchargement chez Lumi'Noël</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">Conduite</option><option value="1">Autre travail</option><option value="2">Pause / repos</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 5</h4><p class="consigne">Doc 2 : combien d'heures Julien peut-il conduire au maximum vendredi ?</p>
+   <div class="qcm" data-a="2">
+    <label><input type="radio" name="m6a5" value="0"> 10 h (il a droit à une deuxième journée à 10 h)</label>
+    <label><input type="radio" name="m6a5" value="1"> 9 h</label>
+    <label><input type="radio" name="m6a5" value="2"> 6 h (limite des 90 h sur deux semaines)</label>
+    <label><input type="radio" name="m6a5" value="3"> 22 h (limite des 56 h par semaine)</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 6</h4><p class="consigne">Écris un message court à Julien pour lui expliquer ce qui change dans sa feuille de route lundi, et pourquoi.</p>
+   <textarea style="min-height:90px" placeholder="Bonjour Julien, …"></textarea>
+  </div>
+  <button class="btn btn-vert valider">🔑 Valider la mission</button><div class="resultat"></div>
+  <div class="bilan"><h4>📝 Mon bilan</h4>
+   <label><input type="checkbox"> Je connais les règles de conduite continue et de pause.</label><br>
+   <label><input type="checkbox"> Je sais calculer un horaire d'arrivée et une heure de reprise.</label><br>
+   <label><input type="checkbox"> Je sais vérifier les limites par jour, par semaine et sur deux semaines.</label><br>
+   <p class="consigne">Ce que je retiens en une phrase :</p><textarea style="min-height:50px"></textarea>
+  </div>
+ </article>
+
+ <article class="mission" data-m="7" data-digit="6" data-lvl="3">
+  <div class="mhead"><span class="ico">📦</span><div><span class="badge">Mission 7</span><h3>Le plan de chargement saboté</h3></div></div>
+  <div class="lettre"><p>Pour rentabiliser la semi du dossier A, on ajoute les 4 palettes de Sapins &amp; Co (dossier F), à livrer à Mâcon, sur la route de Corbas. GHOST_404 a envoyé un faux plan de chargement au quai. Calcule la capacité de la semi, vérifie que tout rentre, et corrige le plan.</p><p class="sign">M. Haddad</p></div>
+  <div class="levelpick">Mon niveau : <label><input type="radio" name="lvl7" value="2"> 🟠 Indice</label><label><input type="radio" name="lvl7" value="3" checked> 🔴 Solo</label></div>
+  <div class="aide" data-lvl="2">💡 Fais un schéma : combien de palettes tiennent dans la largeur (2,45 m) ? Combien de rangées dans la longueur (13,60 m) ? Et pense à l'ordre des livraisons : qui sort du camion en premier ?</div>
+  <div class="methode"><h4>📘 Fiche méthode – Le plan de chargement</h4>
+<p><b>Dimensions intérieures d'une semi standard :</b> longueur 13,60 m · largeur 2,45 m · hauteur 2,70 m.</p>
+<p><b>Palettes Europe (80 × 120)</b> : on en met <b>3 de front</b>, côté 80 cm dans la largeur (3 × 0,80 = 2,40 m ≤ 2,45 m). Chaque rangée occupe 1,20 m de long.<br>Nombre de rangées = 13,60 ÷ 1,20 = 11,33 → <b>11 rangées</b> (on arrondit toujours à l'entier inférieur).</p>
+<p><b>Palettes ISO (100 × 120)</b> : on en met <b>2 de front</b>, côté 120 cm dans la largeur (2 × 1,20 = 2,40 m). Chaque rangée occupe 1,00 m de long.</p>
+<p><b>Les règles :</b></p>
+<ul><li><b>Poids :</b> poids brut total ≤ charge utile du véhicule.</li>
+<li><b>Gerbage :</b> seulement si les palettes sont gerbables <u>et</u> si la hauteur totale ≤ hauteur intérieure.</li>
+<li><b>Ordre de chargement :</b> la marchandise livrée <b>en premier</b> est chargée <b>en dernier</b>, près des portes arrière.</li>
+<li><b>Répartition :</b> les charges sont réparties sur toute la longueur, les plus lourdes en bas.</li>
+<li><b>Arrimage :</b> toujours obligatoire (sangles, barres), même si le camion est plein.</li></ul></div>
+  <div class="docs">
+   <div class="doc"><span class="dt">Doc 1 – Les marchandises à charger</span>
+    <table>
+     <tr><th></th><th>Dossier A (Corbas)</th><th>Dossier F (Mâcon)</th></tr>
+     <tr><td>Palettes</td><td>31 Europe 80 × 120</td><td>4 Europe 80 × 120</td></tr>
+     <tr><td>Hauteur</td><td>1,60 m</td><td>1,20 m</td></tr>
+     <tr><td>Gerbable</td><td>Non</td><td>Oui, 2 hauteurs maximum</td></tr>
+     <tr><td>Poids brut</td><td>8 500 kg</td><td>400 kg par palette</td></tr>
+    </table>
+    <p>Semi V4 : charge utile <b>25 000 kg</b> · hauteur intérieure <b>2,70 m</b>.<br>Tournée : Achères → <b>Mâcon</b> → Corbas.</p>
+   </div>
+   <div class="doc postit"><span class="dt">Doc 2 – Consignes envoyées au quai (modifiées par le hacker)</span>
+    <p>1. Charger les palettes F en premier, contre la cabine.<br>2. Gerber les palettes A par 2 pour gagner de la place.<br>3. Pas d'arrimage : le camion est plein, rien ne bouge.<br>4. Poids total : 10 100 kg.</p>
+   </div>
+   <div class="doc plan" style="grid-column:1/-1"><span class="dt">Doc 3 – Plan de chargement (vue de dessus) envoyé par le hacker</span>
+<svg viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11">
+<rect x="20" y="20" width="680" height="122.5" fill="#fff" stroke="#17295a" stroke-width="3"/>
+<text x="20" y="14" fill="#c0392b" font-weight="bold">◀ AVANT (cabine)</text><text x="590" y="14" fill="#c0392b" font-weight="bold">PORTES ARRIÈRE ▶</text>
+<rect x="21" y="22" width="58" height="38" fill="#f39c12" stroke="#333"/><text x="32" y="45" font-weight="bold">F ×2</text>
+<rect x="21" y="62" width="58" height="38" fill="#f39c12" stroke="#333"/><text x="32" y="85" font-weight="bold">F ×2</text>
+<rect x="21" y="102" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="40" y="125">A</text>
+<rect x="81" y="22" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="100" y="45">A</text>
+<rect x="81" y="62" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="100" y="85">A</text>
+<rect x="81" y="102" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="100" y="125">A</text>
+<rect x="141" y="22" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="160" y="45">A</text>
+<rect x="141" y="62" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="160" y="85">A</text>
+<rect x="141" y="102" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="160" y="125">A</text>
+<rect x="201" y="22" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="220" y="45">A</text>
+<rect x="201" y="62" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="220" y="85">A</text>
+<rect x="201" y="102" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="220" y="125">A</text>
+<rect x="261" y="22" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="280" y="45">A</text>
+<rect x="261" y="62" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="280" y="85">A</text>
+<rect x="261" y="102" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="280" y="125">A</text>
+<rect x="321" y="22" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="340" y="45">A</text>
+<rect x="321" y="62" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="340" y="85">A</text>
+<rect x="321" y="102" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="340" y="125">A</text>
+<rect x="381" y="22" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="400" y="45">A</text>
+<rect x="381" y="62" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="400" y="85">A</text>
+<rect x="381" y="102" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="400" y="125">A</text>
+<rect x="441" y="22" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="460" y="45">A</text>
+<rect x="441" y="62" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="460" y="85">A</text>
+<rect x="441" y="102" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="460" y="125">A</text>
+<rect x="501" y="22" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="520" y="45">A</text>
+<rect x="501" y="62" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="520" y="85">A</text>
+<rect x="501" y="102" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="520" y="125">A</text>
+<rect x="561" y="22" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="580" y="45">A</text>
+<rect x="561" y="62" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="580" y="85">A</text>
+<rect x="561" y="102" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="580" y="125">A</text>
+<rect x="621" y="22" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="640" y="45">A</text>
+<rect x="621" y="62" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="640" y="85">A</text>
+<rect x="621" y="102" width="58" height="38" fill="#9fb3d9" stroke="#333"/><text x="640" y="125">A</text>
+<text x="20" y="162">🟧 F = Sapins &amp; Co (Mâcon) gerbées par 2 · 🟦 A = Féerie Déco (Corbas) · 1 case = 1 palette 80 × 120</text></svg>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 1</h4><p class="consigne">Calcule la capacité de la semi (au sol, sans gerbage).</p>
+   <div class="ligne"><span>Nombre de palettes Europe 80 × 120</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">26</option><option value="1">30</option><option value="2">33</option><option value="3">34</option></select></div>
+   <div class="ligne"><span>Nombre de palettes ISO 100 × 120</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">26</option><option value="1">22</option><option value="2">33</option><option value="3">28</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 2</h4><p class="consigne">Vérifie que les dossiers A et F rentrent dans la semi.</p>
+   <div class="ligne"><span>Places au sol occupées par le dossier A</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">16</option><option value="1">31</option><option value="2">33</option><option value="3">15,5</option></select></div>
+   <div class="ligne"><span>Places au sol libres après le dossier A</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">0</option><option value="1">4</option><option value="2">2</option><option value="3">3</option></select></div>
+   <div class="ligne"><span>Places au sol nécessaires pour les 4 palettes F, gerbées par 2</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">2</option><option value="1">4</option><option value="2">1</option><option value="3">3</option></select></div>
+   <div class="ligne"><span>Hauteur d'une pile de 2 palettes F</span><select class="q" data-a="3"><option value="">— choisis —</option><option value="0">1,20 m</option><option value="1">2,70 m</option><option value="2">3,20 m</option><option value="3">2,40 m</option></select></div>
+   <div class="ligne"><span>Poids brut total (A + F)</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">8 900 kg</option><option value="1">10 100 kg</option><option value="2">9 700 kg</option><option value="3">24 500 kg</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 3</h4><p class="consigne">Quelles consignes du Doc 2 sont fausses ? (plusieurs réponses)</p>
+   <div class="multi" data-a="0,1,2">
+    <label><input type="checkbox" value="0"> 1. Charger les palettes F en premier, contre la cabine</label>
+    <label><input type="checkbox" value="1"> 2. Gerber les palettes A par 2</label>
+    <label><input type="checkbox" value="2"> 3. Pas d'arrimage</label>
+    <label><input type="checkbox" value="3"> 4. Poids total : 10 100 kg</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 4</h4><p class="consigne">Où faut-il placer les palettes F ?</p>
+   <div class="qcm" data-a="3">
+    <label><input type="radio" name="m7a4" value="0"> Contre la cabine : ce sont les plus légères.</label>
+    <label><input type="radio" name="m7a4" value="1"> Au milieu de la semi, pour équilibrer.</label>
+    <label><input type="radio" name="m7a4" value="2"> Sur les palettes A.</label>
+    <label><input type="radio" name="m7a4" value="3"> Dans les 2 dernières places, près des portes arrière : Mâcon est livré en premier.</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 5</h4><p class="consigne">Rédige 3 consignes de chargement correctes pour le cariste (ordre de chargement, gerbage, arrimage).</p>
+   <textarea style="min-height:100px" placeholder="1. …&#10;2. …&#10;3. …"></textarea>
+   <div class="relecture">👥 <b>Relecture :</b> fais lire tes consignes à un coéquipier ou au professeur. Écris le conseil reçu, puis améliore ton texte toi-même.<input type="text" placeholder="Conseil de (prénom) : …"></div>
+  </div>
+  <button class="btn btn-vert valider">🔑 Valider la mission</button><div class="resultat"></div>
+  <div class="bilan"><h4>📝 Mon bilan</h4>
+   <label><input type="checkbox"> Je sais calculer le nombre de palettes dans une semi.</label><br>
+   <label><input type="checkbox"> Je vérifie le poids, la hauteur et le gerbage.</label><br>
+   <label><input type="checkbox"> Je charge dans l'ordre inverse des livraisons.</label><br>
+   <p class="consigne">Ce que je retiens en une phrase :</p><textarea style="min-height:50px"></textarea>
+  </div>
+ </article>
+ <div class="equipe-box">
+  <h3>👥 Point d'équipe – C1.3</h3>
+  <p class="consigne">Seulement quand tu as validé seul(e) les missions 5, 6 et 7.</p>
+  <p>🔒 Mes chiffres trouvés seul(e) au 1<sup>er</sup> essai : <b class="first" data-ms="5,6,7">—</b></p>
+  <ol class="etapes">
+   <li>Chacun annonce ses 3 chiffres.</li>
+   <li><b>Vous avez tous les mêmes chiffres ?</b> Retourne seul(e) à la compétence suivante.</li>
+   <li><b>Des chiffres sont différents ?</b> Chacun explique sa réponse en montrant <b>la preuve dans le document</b> ou <b>son calcul</b>.</li>
+   <li>Retourne à ta place. Refais seul(e) le calcul. <b>C'est toi qui décides</b> si tu changes ta réponse.</li>
+  </ol>
+  <p class="consigne">Après le point d'équipe, je garde ou je change mes réponses ? Pourquoi ?</p>
+  <textarea style="min-height:60px"></textarea>
+ </div>
+</section>
+
+<!-- ============ C1.4 ============ -->
+<section id="c14">
+ <div class="pole"><h2>💶 C1.4 – Élaborer la cotation de l'offre de transport</h2><p>Coût de revient · Prix de vente · Offre au client</p></div>
+
+ <article class="mission" data-m="8" data-digit="3" data-lvl="3">
+  <div class="mhead"><span class="ico">🧾</span><div><span class="badge">Mission 8</span><h3>La cotation falsifiée</h3></div></div>
+  <div class="lettre"><p>Dernier piège : GHOST_404 a falsifié la cotation du dossier A. Avec ses chiffres, on perdrait de l'argent sur chaque trajet ! Refais le calcul complet, du coût de revient au prix TTC. Calcule aussi le prix du dossier D en messagerie : Atelier Lumière attend notre réponse.</p><p class="sign">M. Haddad</p></div>
+  <div class="levelpick">Mon niveau : <label><input type="radio" name="lvl8" value="2"> 🟠 Indice</label><label><input type="radio" name="lvl8" value="3" checked> 🔴 Solo</label></div>
+  <div class="aide" data-lvl="2">💡 Le camion doit <b>revenir</b> à Achères : on compte les kilomètres aller <u>et</u> retour. La marge se calcule sur le <b>coût de revient</b>, pas sur le prix de vente.</div>
+  <div class="methode"><h4>📘 Fiche méthode – La cotation d'un transport</h4>
+<p><b>1. Le coût de revient</b> (méthode du trinôme) :</p>
+<table><tr><th>Élément</th><th>Ce qu'il comprend</th><th>Calcul</th></tr>
+<tr><td><b>Terme kilométrique (CK)</b></td><td>Carburant, pneus, entretien</td><td>CK × nombre de km (aller + retour)</td></tr>
+<tr><td><b>Terme horaire (CC)</b></td><td>Salaire et charges du conducteur</td><td>CC × nombre d'heures de service</td></tr>
+<tr><td><b>Terme journalier (CJ)</b></td><td>Véhicule (achat ou location, assurance, taxes) et frais de structure</td><td>CJ × nombre de jours</td></tr>
+<tr><td><b>Frais annexes</b></td><td>Péages, etc.</td><td>Montant réel</td></tr></table>
+<p><b>Coût de revient</b> = CK × km + CC × h + CJ × jours + péages.</p>
+<p><b>2. Le prix de vente :</b> Marge = coût de revient × taux de marge · Prix de vente HT = coût de revient + marge · TVA = prix HT × 20 % · Prix TTC = prix HT + TVA.<br><b>Taux de marque</b> = marge ÷ prix de vente HT × 100 (la part de la marge dans le prix).</p>
+<p><b>3. La messagerie :</b> le prix dépend du <b>poids taxable</b> = le plus grand entre le poids réel et le <b>poids volumétrique</b> (volume × coefficient). Si le prix calculé est inférieur au <b>minimum de perception</b>, on facture le minimum. La surcharge gazole s'applique au prix du transport, puis on ajoute les options.</p>
+<p><b>Arrondis :</b> au centime, à la fin de chaque étape.</p></div>
+  <div class="docs">
+   <div class="doc"><span class="dt">Doc 1 – Coûts de la semi V4 (service contrôle de gestion)</span>
+    <p>CK : <b>0,65 €/km</b><br>CC : <b>30 €/h</b><br>CJ : <b>250 €/jour</b></p>
+   </div>
+   <div class="doc"><span class="dt">Doc 2 – Données du dossier A</span>
+    <p>Achères → Corbas : 490 km. <b>Retour à vide</b> à Achères : 490 km.<br>Temps de service total aller-retour : <b>20 h</b><br>Durée de la mission : <b>2 jours</b><br>Péages poids lourds : 95 € par trajet, soit <b>190 €</b> aller-retour<br>Taux de marge de l'entreprise : <b>15 %</b> du coût de revient<br>TVA : 20 %</p>
+   </div>
+   <div class="doc postit" style="grid-column:1/-1"><span class="dt">Doc 3 – Cotation du dossier A (falsifiée par le hacker)</span>
+    <table>
+     <tr><th>Ligne</th><th>Calcul</th><th>Montant</th></tr>
+     <tr><td>Kilomètres</td><td>490 km × 0,65 €</td><td>318,50 €</td></tr>
+     <tr><td>Conducteur</td><td>20 h × 30 €</td><td>600,00 €</td></tr>
+     <tr><td>Véhicule</td><td>1 jour × 250 €</td><td>250,00 €</td></tr>
+     <tr><td>Péages</td><td>aller-retour</td><td>190,00 €</td></tr>
+     <tr><td>Marge</td><td>15 % du coût de revient</td><td>203,78 €</td></tr>
+     <tr><td>TVA</td><td>5,5 %</td><td>85,92 €</td></tr>
+    </table>
+   </div>
+   <div class="doc"><span class="dt">Doc 4 – Dossier D : envoi d'Atelier Lumière</span>
+    <p>3 colis de lampes · poids réel total : <b>120 kg</b> · volume total : <b>0,9 m³</b><br>Option demandée : <b>prise de rendez-vous</b> avec la boutique.</p>
+   </div>
+   <div class="doc"><span class="dt">Doc 5 – Tarif messagerie de notre partenaire (zone 69)</span>
+    <p>Coefficient : <b>1 m³ = 250 kg</b><br>Prix : <b>19,00 € les 100 kg</b> taxables<br>Minimum de perception : <b>48,00 €</b><br>Surcharge gazole : <b>+ 10 %</b> du prix du transport<br>Option prise de rendez-vous : <b>12,00 €</b></p>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 1</h4><p class="consigne">Quelles lignes du Doc 3 sont fausses ? (plusieurs réponses)</p>
+   <div class="multi" data-a="0,2,5">
+    <label><input type="checkbox" value="0"> Kilomètres</label>
+    <label><input type="checkbox" value="1"> Conducteur</label>
+    <label><input type="checkbox" value="2"> Véhicule</label>
+    <label><input type="checkbox" value="3"> Péages</label>
+    <label><input type="checkbox" value="4"> Taux de marge (15 %)</label>
+    <label><input type="checkbox" value="5"> Taux de TVA</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 2</h4><p class="consigne">Refais la cotation du dossier A.</p>
+   <div class="ligne"><span>Coût kilométrique</span><select class="q" data-a="3"><option value="">— choisis —</option><option value="0">318,50 €</option><option value="1">490,00 €</option><option value="2">980,00 €</option><option value="3">637,00 €</option></select></div>
+   <div class="ligne"><span>Coût du conducteur</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">600,00 €</option><option value="1">300,00 €</option><option value="2">1 200,00 €</option><option value="3">650,00 €</option></select></div>
+   <div class="ligne"><span>Coût journalier</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">250,00 €</option><option value="1">750,00 €</option><option value="2">500,00 €</option><option value="3">400,00 €</option></select></div>
+   <div class="ligne"><span>Coût de revient</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">1 358,50 €</option><option value="1">1 927,00 €</option><option value="2">1 737,00 €</option><option value="3">2 117,00 €</option></select></div>
+   <div class="ligne"><span>Marge (15 %)</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">289,05 €</option><option value="1">203,78 €</option><option value="2">192,70 €</option><option value="3">260,55 €</option></select></div>
+   <div class="ligne"><span>Prix de vente HT</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">2 119,70 €</option><option value="1">1 637,55 €</option><option value="2">2 216,05 €</option><option value="3">2 266,05 €</option></select></div>
+   <div class="ligne"><span>Prix de vente TTC</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">2 337,93 €</option><option value="1">2 659,26 €</option><option value="2">2 659,06 €</option><option value="3">2 548,46 €</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 3</h4><p class="consigne">Mme Garnier veut connaître le prix HT par palette (31 palettes), arrondi au centime.</p>
+   <div class="qcm" data-a="1">
+    <label><input type="radio" name="m8a3" value="0"> 62,16 €</label>
+    <label><input type="radio" name="m8a3" value="1"> 71,49 €</label>
+    <label><input type="radio" name="m8a3" value="2"> 85,78 €</label>
+    <label><input type="radio" name="m8a3" value="3"> 67,15 €</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 4</h4><p class="consigne">La marge représente 15 % du coût de revient. Quelle part du prix de vente HT représente-t-elle (taux de marque) ?</p>
+   <div class="qcm" data-a="2">
+    <label><input type="radio" name="m8a4" value="0"> 15 %, c'est la même chose</label>
+    <label><input type="radio" name="m8a4" value="1"> 17,65 %</label>
+    <label><input type="radio" name="m8a4" value="2"> 13,04 %</label>
+    <label><input type="radio" name="m8a4" value="3"> 85 %</label>
+   </div>
+  </div>
+  <div class="act"><h4>Activité 5</h4><p class="consigne">Calcule le prix HT du dossier D en messagerie (Docs 4 et 5).</p>
+   <div class="ligne"><span>Poids volumétrique</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">120 kg</option><option value="1">90 kg</option><option value="2">225 kg</option><option value="3">250 kg</option></select></div>
+   <div class="ligne"><span>Poids taxable</span><select class="q" data-a="1"><option value="">— choisis —</option><option value="0">120 kg</option><option value="1">225 kg</option><option value="2">345 kg</option><option value="3">250 kg</option></select></div>
+   <div class="ligne"><span>Prix calculé avant minimum</span><select class="q" data-a="0"><option value="">— choisis —</option><option value="0">42,75 €</option><option value="1">22,80 €</option><option value="2">47,50 €</option><option value="3">65,55 €</option></select></div>
+   <div class="ligne"><span>Prix du transport retenu</span><select class="q" data-a="3"><option value="">— choisis —</option><option value="0">42,75 €</option><option value="1">22,80 €</option><option value="2">47,03 €</option><option value="3">48,00 €</option></select></div>
+   <div class="ligne"><span>Total HT (surcharge gazole + rendez-vous)</span><select class="q" data-a="2"><option value="">— choisis —</option><option value="0">60,00 €</option><option value="1">59,03 €</option><option value="2">64,80 €</option><option value="3">66,00 €</option></select></div>
+  </div>
+  <div class="act"><h4>Activité 6</h4><p class="consigne">Rédige le mail qui accompagne l'offre à Mme Garnier : prix HT et TTC, ce qui est compris (prestations), conditions (date, créneau de livraison), durée de validité de l'offre (30 jours).</p>
+   <textarea style="min-height:130px" placeholder="Objet : Offre de transport – dossier A&#10;Bonjour Madame Garnier,&#10;…&#10;Bien cordialement,"></textarea>
+   <div class="relecture">👥 <b>Relecture :</b> fais lire ton mail à un coéquipier ou au professeur. Écris le conseil reçu, puis améliore ton texte toi-même.<input type="text" placeholder="Conseil de (prénom) : …"></div>
+  </div>
+  <button class="btn btn-vert valider">🔑 Valider la mission</button><div class="resultat"></div>
+  <div class="bilan"><h4>📝 Mon bilan</h4>
+   <label><input type="checkbox"> Je sais calculer un coût de revient avec le trinôme.</label><br>
+   <label><input type="checkbox"> Je sais passer du coût de revient au prix TTC.</label><br>
+   <label><input type="checkbox"> Je sais calculer un prix de messagerie (poids taxable, minimum).</label><br>
+   <p class="consigne">Ce que je retiens en une phrase :</p><textarea style="min-height:50px"></textarea>
+  </div>
+ </article>
+ <div class="equipe-box">
+  <h3>👥 Point d'équipe – C1.4</h3>
+  <p class="consigne">Seulement quand tu as validé seul(e) la mission 8.</p>
+  <p>🔒 Mon chiffre trouvé seul(e) au 1<sup>er</sup> essai : <b class="first" data-ms="8">—</b></p>
+  <ol class="etapes">
+   <li>Chacun annonce son chiffre.</li>
+   <li><b>Vous avez tous le même chiffre ?</b> Passe à la synthèse.</li>
+   <li><b>Des chiffres sont différents ?</b> Chacun montre <b>son calcul, ligne par ligne</b>.</li>
+   <li>Retourne à ta place. Refais seul(e) le calcul. <b>C'est toi qui décides</b> si tu changes ta réponse.</li>
+  </ol>
+  <p class="consigne">Après le point d'équipe, je garde ou je change mes réponses ? Pourquoi ?</p>
+  <textarea style="min-height:60px"></textarea>
+ </div>
+</section>
+
+<!-- ============ SYNTHÈSE ============ -->
+<section id="synthese">
+ <h2>🧾 Synthèse de l'Opération Noël</h2>
+ <p class="consigne">Pour chaque compétence, écris en une ou deux phrases ce que tu as fait chez Boréal Transports.</p>
+ <div class="act"><h4>📥 C1.1 – Prendre en compte la demande du client</h4><textarea style="min-height:60px"></textarea></div>
+ <div class="act"><h4>🚚 C1.2 – Choisir les modalités de l'opération de transport</h4><textarea style="min-height:60px"></textarea></div>
+ <div class="act"><h4>🗺️ C1.3 – Optimiser l'offre de transport</h4><textarea style="min-height:60px"></textarea></div>
+ <div class="act"><h4>💶 C1.4 – Élaborer la cotation de l'offre de transport</h4><textarea style="min-height:60px"></textarea></div>
+ <div class="act"><h4>🕵️ Le piège du hacker qui m'a le plus surpris(e), et ce qui se serait passé sur la route si je ne l'avais pas vu</h4><textarea style="min-height:60px"></textarea></div>
+</section>
+
+<!-- ============ PORTAIL ============ -->
+<section id="alarme" class="alarme">
+ <h2>🚧 Le portail de l'agence</h2>
+ <p>Tape le code complet, dans l'ordre des missions.</p>
+ <p><b>Tu ouvres le portail seul(e), sur ta page.</b> Code refusé ? Retourne vérifier tes missions.</p>
+ <div class="slots" id="slots"></div>
+ <button class="btn btn-or" id="desarmer">🔓 Ouvrir le portail</button>
+ <div class="statut" id="statut">🔒 Fermé</div>
+ <p id="msgAlarme">Aucun camion ne peut sortir tant que le portail est verrouillé.</p>
+</section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const KEY='operation-noel-otm-1otm-v1';
+const CODE=[5,2,8,4,1,9,6,3];
+let state={f:{},digits:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.f)state=s;if(!state.digits)state.digits={};if(!state.first)state.first={};if(!state.tries)state.tries={};}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',3500);}
+
+/* neige */
+const n=document.getElementById('neige');
+for(let i=0;i<40;i++){const s=document.createElement('span');s.textContent=Math.random()<.5?'❄':'•';s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*14)+'px';s.style.animationDuration=(8+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*20)+'s';n.appendChild(s);}
+
+/* grimoire */
+const mots=[
+['🧑‍💼','Donneur d\'ordre',"Client qui commande et paie le transport."],
+['📤','Expéditeur',"Celui qui remet la marchandise au transporteur."],
+['📥','Destinataire',"Celui qui reçoit la marchandise."],
+['⚖️','Poids brut',"Poids total transporté : poids net + tare."],
+['🍫','Poids net',"Poids de la marchandise seule."],
+['🪵','Tare',"Poids des emballages et des palettes."],
+['🟫','Palette Europe',"Palette de 80 × 120 cm."],
+['🧱','Gerbable',"On peut poser une autre palette dessus."],
+['🌍','Incoterm',"Règle qui répartit frais, risques et formalités entre vendeur et acheteur."],
+['☢️','ADR',"Règles du transport routier des marchandises dangereuses."],
+['🧯','Numéro ONU',"Numéro à 4 chiffres qui identifie une marchandise dangereuse (ex. UN 1950)."],
+['📦','Messagerie',"Transport de petits envois regroupés sur des plateformes."],
+['🚛','Lot complet',"Un camion entier pour un seul client, sans rupture de charge."],
+['🧩','Lot partiel',"Quelques palettes : le camion est partagé entre plusieurs clients."],
+['🚚','Porteur',"Camion d'un seul tenant, sans semi-remorque."],
+['🛻','Semi-remorque',"Remorque de 13,60 m tirée par un tracteur."],
+['🎪','Tautliner',"Semi bâchée qu'on charge par le côté."],
+['⬇️','Hayon élévateur',"Plateau qui descend la marchandise au sol, sans quai."],
+['❄️','Température dirigée',"Transport à une température contrôlée (camion frigorifique)."],
+['📜','ATP',"Attestation qui autorise un véhicule frigorifique."],
+['🎓','FCO',"Formation continue obligatoire tous les 5 ans pour conduire un poids lourd."],
+['🪪','Permis CE',"Permis pour conduire un ensemble articulé."],
+['⏱️','Chronotachygraphe',"Appareil qui enregistre conduite, travail et repos."],
+['☕','Pause',"45 min après 4 h 30 de conduite."],
+['🛏️','Repos journalier',"11 h de repos normal entre deux journées."],
+['🚫','Interdiction de circulation',"Plus de 7,5 t : pas de circulation du samedi 22 h au dimanche 22 h."],
+['🗺️','Itinéraire',"Trajet choisi selon distance, durée, coût et restrictions."],
+['📐','Plan de chargement',"Schéma qui place chaque palette dans le camion."],
+['🔗','Arrimage',"Fixer la marchandise avec des sangles pour qu'elle ne bouge pas."],
+['🔁','Retour à vide',"Trajet du camion sans marchandise, qu'il faut aussi payer."],
+['💶','Coût de revient',"Ce que le transport coûte à l'entreprise."],
+['📈','Marge',"Prix de vente HT − coût de revient."],
+['🏷️','Poids taxable',"Le plus grand entre poids réel et poids volumétrique."],
+['⬇️','Minimum de perception',"Prix minimum facturé, même pour un petit envoi."],
+['🛡️','Assurance ad valorem',"Couvre la valeur réelle de la marchandise."],
+['📄','CMR',"Lettre de voiture du transport international."]
+];
+const cartes=document.getElementById('cartes');
+mots.forEach(m=>{const d=document.createElement('div');d.className='carte';d.innerHTML='<div class="in"><div class="fa"><i>'+m[0]+'</i>'+m[1]+'</div><div class="dos"><div>'+m[2]+'</div><label><input type="checkbox"> je sais l\'expliquer</label></div></div>';
+ d.addEventListener('click',e=>{if(e.target.closest('label'))return;d.classList.toggle('flip');});cartes.appendChild(d);});
+
+/* time's up */
+let pile=[],score=0,reste=90,timer=null,cur='';
+const motEl=document.getElementById('mot'),chr=document.getElementById('chrono'),sc=document.getElementById('score');
+function aff(){chr.textContent=Math.floor(reste/60)+':'+String(reste%60).padStart(2,'0');}
+function suivant(){if(!pile.length)pile=mots.map(m=>m[1]).sort(()=>Math.random()-.5);cur=pile.pop();motEl.textContent=cur;}
+document.getElementById('lancer').onclick=()=>{clearInterval(timer);reste=90;score=0;sc.textContent=0;aff();suivant();timer=setInterval(()=>{reste--;aff();if(reste<=0){clearInterval(timer);timer=null;motEl.textContent='⏰ Temps écoulé ! Score : '+score;}},1000);};
+document.getElementById('trouve').onclick=()=>{if(!timer)return;score++;sc.textContent=score;suivant();};
+document.getElementById('passer').onclick=()=>{if(!timer)return;suivant();};
+
+/* slots alarme */
+const slots=document.getElementById('slots');
+for(let i=0;i<8;i++){const inp=document.createElement('input');inp.type='text';inp.maxLength=1;inp.inputMode='numeric';inp.className='slot';
+ inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'');if(inp.value&&inp.nextElementSibling)inp.nextElementSibling.focus();});slots.appendChild(inp);}
+const cb=document.getElementById('codebox');
+for(let i=0;i<8;i++){const s=document.createElement('span');s.textContent='•';cb.appendChild(s);}
+
+/* sauvegarde de tous les champs */
+const champs=[...document.querySelectorAll('input,select,textarea')];
+champs.forEach((el,i)=>{const k='c'+i;
+ if(k in state.f){if(el.type==='checkbox'||el.type==='radio')el.checked=!!state.f[k];else el.value=state.f[k];}
+ const h=()=>{if(el.type==='radio'){document.querySelectorAll('input[name="'+el.name+'"]').forEach(r=>{state.f['c'+champs.indexOf(r)]=r.checked;});}
+  else if(el.type==='checkbox')state.f[k]=el.checked;else state.f[k]=el.value;save();};
+ el.addEventListener('input',h);el.addEventListener('change',h);});
+
+/* niveaux */
+document.querySelectorAll('.mission').forEach(art=>{
+ const set=()=>{const c=art.querySelector('.levelpick input:checked');art.dataset.lvl=c?c.value:'3';};
+ art.querySelectorAll('.levelpick input').forEach(r=>r.addEventListener('change',set));set();
+});
+
+/* validation */
+function verifier(art){let err=0,manque=0;
+ art.querySelectorAll('select.q').forEach(s=>{if(!s.value)manque++;else if(s.value!==s.dataset.a)err++;});
+ art.querySelectorAll('.qcm').forEach(g=>{const c=g.querySelector('input:checked');if(!c)manque++;else if(c.value!==g.dataset.a)err++;});
+ art.querySelectorAll('.multi').forEach(g=>{const v=[...g.querySelectorAll('input:checked')].map(i=>i.value).sort().join(',');if(!v)manque++;else if(v!==g.dataset.a.split(',').sort().join(','))err++;});
+ return {err,manque};}
+function majProgres(){const ms=Object.keys(state.digits).length;
+ document.getElementById('compteur').textContent=ms+'/8';
+ document.getElementById('sapinTxt').textContent=(ms===8?'Système restauré ✅ · ':ms?'Restauration en cours · ':'Système bloqué · ')+ms+'/8';
+ document.querySelectorAll('.boule').forEach(b=>{const ok=state.digits[b.dataset.b]!==undefined;b.classList.toggle('lit',ok);b.textContent=ok?'🔓':'🔒';});
+ document.querySelectorAll('.first').forEach(el=>{el.textContent=el.dataset.ms.split(',').map(x=>'Mission '+x+' : '+(state.first[x]===undefined?'—':state.first[x]+' ('+state.tries[x]+' essai'+(state.tries[x]>1?'s':'')+')')).join('   ·   ');});
+ cb.querySelectorAll('span').forEach((s,i)=>{const d=state.digits[i+1];s.textContent=d===undefined?'•':d;});}
+document.querySelectorAll('.mission').forEach(art=>{
+ const m=+art.dataset.m,d=+art.dataset.digit,res=art.querySelector('.resultat');
+ const montrer=()=>{if(state.digits[m]!==undefined)res.innerHTML='<span class="cle">🔑 Chiffre de la mission '+m+' : '+state.digits[m]+'</span>';};
+ montrer();
+ art.querySelector('.valider').addEventListener('click',()=>{
+  const {err,manque}=verifier(art);
+  if(manque){res.innerHTML='⚠️ Réponds à toutes les questions avant de valider ('+manque+' sans réponse).';return;}
+  const chiffre=err?(d+1+(err%9))%10:d;
+  state.digits[m]=chiffre;if(state.first[m]===undefined)state.first[m]=chiffre;state.tries[m]=(state.tries[m]||0)+1;save();majProgres();montrer();
+  const lvl=art.dataset.lvl;
+  if(lvl==='2')res.innerHTML+=err?'<p>🟠 Il reste au moins un piège non repéré…</p>':'<p>🟠 Aucune erreur, bravo !</p>';
+  toast('🔑 Chiffre noté dans ta fiche !');
+ });
+});
+majProgres();
+
+/* alarme */
+document.getElementById('desarmer').onclick=()=>{
+ const v=[...document.querySelectorAll('.slot')].map(i=>i.value);
+ if(v.some(x=>x==='')){document.getElementById('msgAlarme').textContent='Il manque des chiffres.';return;}
+ const faux=v.filter((x,i)=>+x!==CODE[i]).length;
+ const st=document.getElementById('statut'),msg=document.getElementById('msgAlarme');
+ if(!faux){st.textContent='🔓 Ouvert !';msg.innerHTML='🎉 Bravo ! Tu as déjoué tous les pièges de GHOST_404. Le portail s\'ouvre : les camions de Boréal Transports partent livrer Noël à l\'heure. Merci de la part de M. Haddad !';for(let i=0;i<60;i++){const s=document.createElement('span');s.textContent=['🎉','⭐','❄','🎁'][i%4];s.style.left=Math.random()*100+'vw';s.style.fontSize='22px';s.style.animationDuration=(3+Math.random()*4)+'s';n.appendChild(s);}}
+ else{st.textContent='🔒 Code refusé';msg.textContent=faux+' chiffre(s) faux. Un piège de GHOST_404 t\'a échappé : retourne vérifier tes missions.';}
+};
+
+/* PDF */
+function prepImpression(){document.querySelectorAll('textarea').forEach(t=>{let p=t.nextElementSibling;if(!p||!p.classList.contains('print-txt')){p=document.createElement('div');p.className='print-txt';t.after(p);}p.textContent=t.value;});}
+window.addEventListener('beforeprint',prepImpression);
+document.getElementById('pdf').onclick=()=>{
+ const nom=(document.getElementById('nom').value||'').trim(),pr=(document.getElementById('prenom').value||'').trim();
+ if(!nom||!pr){toast('✏️ Remplis ton nom et ton prénom dans « Ma fiche » avant d\'exporter.');location.hash='agence';return;}
+ prepImpression();document.title='Operation Noel OTM - '+nom+' '+pr;
+ toast('Choisis « Enregistrer en PDF » comme imprimante.');
+ try{window.print();}catch(e){toast('Utilise Ctrl + P puis « Enregistrer en PDF ».');}
+};
+})();
+</script>
+</body>
+</html>
